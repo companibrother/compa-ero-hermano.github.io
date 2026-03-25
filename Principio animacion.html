@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royalty Urban - Transition</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-color: red; 
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.8s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .fade-out-epic {
+            background-color: black !important;
+        }
+
+        /* --- LOGO CENTRAL --- */
+        .logo-principal {
+            max-width: 300px;
+            height: auto;
+            position: relative;
+            z-index: 10;
+            /* Efecto de salida suave y luego explosivo */
+            transition: transform 0.8s cubic-bezier(0.6, -0.28, 0.735, 0.045), opacity 0.8s ease;
+        }
+
+        .zoom-exit {
+            transform: scale(10);
+            opacity: 0;
+        }
+
+        /* --- LLUVIA DE DINERO --- */
+        .billete {
+            position: absolute;
+            top: -120px;
+            z-index: 1;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: caer linear infinite;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body onclick="transicionEpica()">
+
+    <img src="" alt="Logo" class="logo-principal" id="logo">
+
+    <script>
+        /* INSTRUCCIONES:
+           1. Pon este archivo .html en la carpeta "bancarioklk".
+           2. Asegúrate de que las fotos se llamen exactamente igual a lo que dice abajo.
+        */
+        const CONFIG = {
+            urlLogo: "corona.png",      // Solo el nombre del archivo
+            urlBillete: "billete.png",  // Solo el nombre del archivo
+            destinoCierre: "Gust loans.html"
+        };
+
+        // --- LÓGICA DE CARGA ---
+        const logoElement = document.getElementById('logo');
+        logoElement.src = CONFIG.urlLogo;
+
+        // Si la imagen falla, avisamos por consola
+        logoElement.onerror = () => console.error("¡Ojo! No encuentro la imagen: " + CONFIG.urlLogo);
+
+        // --- FUNCIÓN LLUVIA ---
+        function crearBillete() {
+            const billete = document.createElement('img');
+            billete.src = CONFIG.urlBillete;
+            billete.classList.add('billete');
+            
+            billete.style.left = Math.random() * 100 + "vw";
+            const duracion = Math.random() * 2 + 2; // Más rápido para que sea épico
+            billete.style.animationDuration = duracion + "s";
+            
+            const tamano = Math.random() * 60 + 40;
+            billete.style.width = tamano + "px";
+
+            document.body.appendChild(billete);
+
+            setTimeout(() => { billete.remove(); }, duracion * 1000);
+        }
+
+        // Crear billetes cada 150ms
+        let intervaloLluvia = setInterval(crearBillete, 150);
+
+        // --- TRANSICIÓN ---
+        function transicionEpica() {
+            clearInterval(intervaloLluvia);
+            
+            document.body.classList.add('fade-out-epic');
+            logoElement.classList.add('zoom-exit');
+
+            const todosLosBilletes = document.querySelectorAll('.billete');
+            todosLosBilletes.forEach(b => b.style.opacity = '0');
+
+            setTimeout(() => {
+                window.location.href = CONFIG.destinoCierre;
+            }, 850);
+        }
+    </script>
+</body>
+</html>

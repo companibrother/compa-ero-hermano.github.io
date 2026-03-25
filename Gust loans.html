@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GustLoans | Banca Digital RD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+/* ── VARIABLES ── */
+:root{
+  --bg:#0a0a0a;--bg2:#141414;--bg3:#1e1e1e;--bg4:#242424;
+  --red:#ff4d4d;--red-dark:#e63e3e;--red-glow:rgba(255,77,77,.15);
+  --white:#fff;--gray1:#f0f0f0;--gray2:#ccc;--gray3:#777;--gray4:#444;
+  --border:#2a2a2a;--border2:#333;
+  --success:#4caf50;--warning:#ffc107;--info:#2196f3;--danger:#f44336;
+  --font:'Inter',-apple-system,sans-serif;
+  --r:10px;--r-lg:16px;
+  --sidebar-w:240px;--header-h:60px;
+}
+body.light{
+  --bg:#f0f0f0;--bg2:#fff;--bg3:#f7f7f7;--bg4:#efefef;
+  --white:#111;--gray2:#555;--gray3:#888;--gray4:#bbb;
+  --border:#e0e0e0;--border2:#d0d0d0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg2);}::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+
+/* ── HEADER ── */
+.header{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:var(--bg2);border-bottom:1px solid var(--border);z-index:200;display:flex;align-items:center;}
+.header-inner{width:100%;padding:0 20px;display:flex;align-items:center;gap:12px;}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.3px;cursor:pointer;background:linear-gradient(135deg,var(--white),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;flex-shrink:0;}
+.hamburger{display:none;background:none;border:none;color:var(--gray2);cursor:pointer;font-size:20px;padding:4px;margin-right:4px;}
+
+/* nav público */
+.pub-nav{display:flex;gap:4px;list-style:none;margin-left:24px;}
+.pub-nav a{color:var(--gray2);text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:7px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.pub-nav a:hover,.pub-nav a.active{color:var(--white);background:var(--bg3);}
+
+.header-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;}
+
+/* nav privado — user chip fijo en header */
+#navAuth{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.user-chip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;background:var(--bg3);border:1px solid var(--border2);border-radius:30px;cursor:default;}
+.user-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.user-avatar-init{width:28px;height:28px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#fff;flex-shrink:0;overflow:hidden;}
+.user-avatar-init img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.user-name{font-size:13px;font-weight:500;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.notif-btn{position:relative;}
+.notif-badge{position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;border:2px solid var(--bg2);}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;top:var(--header-h);left:0;width:var(--sidebar-w);height:calc(100vh - var(--header-h));background:var(--bg2);border-right:1px solid var(--border);z-index:150;display:flex;flex-direction:column;overflow-y:auto;transition:transform .25s;padding:16px 0 24px;}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar-section{padding:0 10px;margin-bottom:8px;}
+.sidebar-label{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--gray3);padding:8px 10px 4px;}
+.slink{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--gray2);font-size:13px;font-weight:500;transition:all .15s;text-decoration:none;}
+.slink:hover{background:var(--bg3);color:var(--white);}
+.slink.active{background:var(--red-glow);color:var(--red);}
+.slink i{width:18px;text-align:center;font-size:15px;flex-shrink:0;}
+.slink .slink-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;}
+.sidebar-divider{height:1px;background:var(--border);margin:10px 10px;}
+.sidebar-score{margin:10px 10px 0;padding:10px 12px;background:var(--bg3);border-radius:10px;border:1px solid var(--border);}
+.sidebar-score-label{font-size:10px;color:var(--gray3);margin-bottom:5px;}
+.sidebar-score-bar{height:5px;background:var(--border2);border-radius:3px;overflow:hidden;}
+.sidebar-score-fill{height:100%;border-radius:3px;transition:width .5s;}
+.sidebar-score-val{font-size:12px;font-weight:600;margin-top:5px;}
+
+/* ── LAYOUT PRINCIPAL ── */
+.app-layout{display:flex;}
+.main-content{margin-left:var(--sidebar-w);margin-top:var(--header-h);min-height:calc(100vh - var(--header-h));width:calc(100% - var(--sidebar-w));transition:margin-left .25s,width .25s;}
+.main-content.full{margin-left:0;width:100%;}
+.view{display:none;}.view.active{display:block;}
+.container{max-width:1100px;margin:0 auto;padding:32px 24px;}
+.page-title{font-size:24px;font-weight:600;margin-bottom:8px;letter-spacing:-.3px;}
+.page-sub{color:var(--gray2);font-size:14px;margin-bottom:28px;}
+
+/* ── HOME ── */
+.hero{max-width:780px;margin:0 auto;padding:72px 24px 56px;text-align:center;}
+.hero-eyebrow{color:var(--red);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;}
+.hero-title{font-size:54px;font-weight:700;line-height:1.1;letter-spacing:-2px;margin-bottom:18px;}
+.hero-title span{color:var(--red);}
+.hero-sub{color:var(--gray2);font-size:17px;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;}
+.hero-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.hpill{display:flex;align-items:center;gap:7px;padding:8px 16px;background:var(--bg2);border:1px solid var(--border2);border-radius:30px;font-size:12px;font-weight:500;color:var(--gray2);}
+.hpill i{color:var(--red);font-size:14px;}
+
+/* Sections del home público */
+.home-section{max-width:1100px;margin:0 auto;padding:0 24px 64px;}
+.home-section-title{font-size:22px;font-weight:600;margin-bottom:6px;letter-spacing:-.3px;}
+.home-section-sub{color:var(--gray2);font-size:14px;margin-bottom:28px;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;}
+.feat-card i{font-size:26px;color:var(--red);margin-bottom:14px;display:block;}
+.feat-card h3{font-size:14px;font-weight:600;margin-bottom:6px;}
+.feat-card p{font-size:12px;color:var(--gray3);line-height:1.6;}
+
+/* Tabla de planes */
+.planes-table{width:100%;border-collapse:collapse;font-size:13px;}
+.planes-table th{padding:12px 16px;text-align:left;background:var(--bg3);font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--gray3);}
+.planes-table td{padding:12px 16px;border-bottom:1px solid var(--border);}
+.planes-table tr:last-child td{border-bottom:none;}
+.plan-badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.pb-basic{background:rgba(33,150,243,.12);color:var(--info);}
+.pb-premium{background:rgba(255,193,7,.12);color:var(--warning);}
+.pb-biz{background:rgba(76,175,80,.12);color:var(--success);}
+.check{color:var(--success);}
+.dash-{color:var(--gray4);}
+
+/* Steps */
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.step-item{display:flex;gap:14px;align-items:flex-start;}
+.step-num{width:32px;height:32px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
+.step-text strong{display:block;font-size:13px;font-weight:600;margin-bottom:4px;}
+.step-text span{font-size:12px;color:var(--gray3);}
+
+/* ── DASHBOARD ── */
+.dash-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;}
+.balance-card{background:linear-gradient(135deg,#1a0000,#2d0505);border:1px solid rgba(255,77,77,.2);border-radius:var(--r-lg);padding:24px;margin-bottom:16px;}
+.balance-label{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:6px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;}
+.balance-amount{font-size:40px;font-weight:700;letter-spacing:-1px;color:#fff;}
+.balance-amount.blurred{filter:blur(10px);user-select:none;}
+.balance-meta{font-size:12px;color:rgba(255,255,255,.5);margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+.qa{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s;}
+.qa:hover{border-color:var(--red);transform:translateY(-2px);}
+.qa i{font-size:20px;color:var(--red);margin-bottom:6px;display:block;}
+.qa span{font-size:11px;font-weight:600;display:block;}
+
+/* Onboarding */
+.onboarding{background:rgba(255,77,77,.05);border:1px solid rgba(255,77,77,.2);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:16px;}
+.onboarding-title{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.onboarding-title i{color:var(--red);}
+.onb-steps{display:flex;gap:8px;flex-wrap:wrap;}
+.onb-step{display:flex;align-items:center;gap:7px;padding:7px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:20px;font-size:12px;cursor:pointer;transition:all .2s;}
+.onb-step.done{border-color:var(--success);color:var(--success);}
+.onb-step:not(.done):hover{border-color:var(--red);}
+
+/* upgrade */
+.upgrade-banner{background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.2);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.upgrade-banner p{font-size:12px;color:var(--warning);}
+
+/* stat cards */
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
+.stat-card-label{font-size:10px;color:var(--gray3);margin-bottom:5px;font-weight:500;}
+.stat-card-value{font-size:20px;font-weight:600;}
+.stat-card-value.g{color:var(--success);}.stat-card-value.r{color:var(--danger);}.stat-card-value.y{color:var(--warning);}
+.stat-card-sub{font-size:10px;color:var(--gray3);margin-top:2px;}
+
+/* resumen mensual */
+.resumen-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;}
+.resumen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
+.res-item{background:var(--bg3);border-radius:7px;padding:9px 11px;}
+.res-label{font-size:10px;color:var(--gray3);margin-bottom:3px;}
+.res-val{font-size:14px;font-weight:600;}
+
+/* referral */
+.referral-strip{background:rgba(33,150,243,.06);border:1px solid rgba(33,150,243,.2);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.ref-code{font-size:18px;font-weight:700;letter-spacing:2px;color:var(--info);}
+
+/* section header */
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.sec-header h3{font-size:15px;font-weight:600;}
+
+/* ── TRANSACCIONES ── */
+.tx-list{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.tx-item{display:flex;align-items:center;gap:11px;padding:11px 15px;border-bottom:1px solid var(--border);transition:background .15s;}
+.tx-item:last-child{border-bottom:none;}
+.tx-item:hover{background:var(--bg3);}
+.tx-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;}
+.ti-retiro{background:rgba(244,67,54,.12);}.ti-retiro i{color:var(--danger);}
+.ti-deposito{background:rgba(76,175,80,.12);}.ti-deposito i{color:var(--success);}
+.ti-transferencia{background:rgba(33,150,243,.12);}.ti-transferencia i{color:var(--info);}
+.ti-prestamo{background:rgba(255,193,7,.12);}.ti-prestamo i{color:var(--warning);}
+.ti-apertura,.ti-pago,.ti-interes,.ti-referido{background:rgba(76,175,80,.12);}.ti-apertura i,.ti-pago i,.ti-interes i,.ti-referido i{color:var(--success);}
+.ti-comision,.ti-membresia{background:rgba(255,77,77,.12);}.ti-comision i,.ti-membresia i{color:var(--red);}
+.ti-inversion{background:rgba(33,150,243,.12);}.ti-inversion i{color:var(--info);}
+.ti-inversion_venc{background:rgba(76,175,80,.12);}.ti-inversion_venc i{color:var(--success);}
+.tx-info{flex:1;min-width:0;}
+.tx-info h4{font-size:12px;font-weight:600;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tx-info p{font-size:10px;color:var(--gray3);}
+.tx-right{text-align:right;flex-shrink:0;}
+.tx-amount{font-weight:600;font-size:13px;}
+.tx-amount.pos{color:var(--success);}.tx-amount.neg{color:var(--danger);}
+.tx-ref{font-size:10px;color:var(--gray3);}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.filter-btn{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--gray2);transition:all .15s;}
+.filter-btn.on{background:var(--red);color:#fff;border-color:var(--red);}
+.filter-btn:hover{border-color:var(--red);}
+.load-more-btn{text-align:center;padding:12px;border-top:1px solid var(--border);}
+
+/* ── PRÉSTAMOS ── */
+.loans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.loan-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;}
+.loan-card-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.loan-icon{width:40px;height:40px;background:var(--red-glow);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.loan-icon i{font-size:18px;color:var(--red);}
+.loan-info h4{font-size:13px;font-weight:600;}
+.loan-info p{font-size:11px;color:var(--gray3);}
+.loan-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+.ldi{background:var(--bg3);border-radius:7px;padding:8px 10px;}
+.ldi-label{font-size:10px;color:var(--gray3);margin-bottom:2px;}
+.ldi-val{font-size:13px;font-weight:600;}
+.prog-bar{height:4px;background:var(--border2);border-radius:2px;margin:8px 0 4px;}
+.prog-fill{height:100%;background:var(--red);border-radius:2px;}
+.prog-label{display:flex;justify-content:space-between;font-size:10px;color:var(--gray3);margin-bottom:10px;}
+.amort-wrap{max-height:260px;overflow-y:auto;border-radius:7px;border:1px solid var(--border);}
+.amort-wrap::-webkit-scrollbar{width:3px;}
+.amort-table{width:100%;border-collapse:collapse;font-size:11px;}
+.amort-table th{padding:7px 9px;text-align:left;font-size:10px;font-weight:600;color:var(--gray3);background:var(--bg3);position:sticky;top:0;z-index:1;}
+.amort-table td{padding:7px 9px;border-bottom:1px solid var(--border);}
+.amort-table tr:last-child td{border-bottom:none;}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;}
+.bg-pagado{background:rgba(76,175,80,.18);color:var(--success);}
+.bg-pendiente{background:rgba(255,193,7,.18);color:var(--warning);}
+.bg-programado{background:rgba(33,150,243,.18);color:var(--info);}
+.bg-vencido{background:rgba(244,67,54,.18);color:var(--danger);}
+
+/* ── INVERSIONES ── */
+.inv-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:10px;}
+.inv-bar{height:4px;background:var(--border2);border-radius:2px;margin:8px 0 3px;overflow:hidden;}
+.inv-bar-fill{height:100%;background:var(--info);border-radius:2px;}
+
+/* ── PERFIL / KYC ── */
+.profile-header{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.profile-avatar-big{width:72px;height:72px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;cursor:pointer;position:relative;overflow:hidden;border:3px solid var(--border2);}
+.profile-avatar-big img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.avatar-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;border-radius:50%;}
+.profile-avatar-big:hover .avatar-overlay{display:flex;}
+.avatar-overlay i{color:#fff;font-size:18px;}
+.profile-info h2{font-size:18px;font-weight:600;margin-bottom:3px;}
+.profile-info p{color:var(--gray3);font-size:12px;}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.pf{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 13px;}
+.pf label{display:block;font-size:10px;color:var(--gray3);margin-bottom:3px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;}
+.pf span{font-size:13px;}
+.pf input,.pf select{width:100%;background:transparent;border:none;color:var(--white);font-family:var(--font);font-size:13px;outline:none;}
+.pf.editable{border-color:var(--red);background:rgba(255,77,77,.04);}
+.sec-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;margin-bottom:12px;}
+.sec-card h3{font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.sec-card h3 i{color:var(--red);}
+
+/* KYC */
+.kyc-step{display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;}
+.kyc-step.done{border-color:var(--success);background:rgba(76,175,80,.04);}
+.kyc-step.error{border-color:var(--danger);}
+.kyc-num{width:28px;height:28px;border-radius:50%;background:var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.kyc-step.done .kyc-num{background:var(--success);color:#fff;}
+.kyc-info{flex:1;}
+.kyc-info h4{font-size:13px;font-weight:600;margin-bottom:3px;}
+.kyc-info p{font-size:11px;color:var(--gray3);}
+.kyc-preview{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border2);display:none;}
+.kyc-preview.show{display:block;}
+.upload-area{border:2px dashed var(--border2);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:all .2s;}
+.upload-area:hover{border-color:var(--red);background:rgba(255,77,77,.03);}
+.upload-area i{font-size:28px;color:var(--gray3);margin-bottom:8px;display:block;}
+.upload-area p{font-size:13px;color:var(--gray3);}
+.upload-area small{font-size:11px;color:var(--gray4);}
+.kyc-status-banner{padding:10px 14px;border-radius:var(--r);font-size:12px;display:flex;align-items:center;gap:8px;margin-bottom:16px;}
+.kyc-pendiente{background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.25);color:var(--warning);}
+.kyc-aprobado{background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.25);color:var(--success);}
+.kyc-rechazado{background:rgba(244,67,54,.08);border:1px solid rgba(244,67,54,.25);color:var(--danger);}
+
+/* Score */
+.score-bar-track{height:6px;background:var(--border2);border-radius:3px;overflow:hidden;margin:5px 0;}
+.score-bar-fill{height:100%;border-radius:3px;transition:width .6s;}
+.sb-bajo{background:rgba(244,67,54,.12);color:var(--danger);}
+.sb-medio{background:rgba(255,193,7,.12);color:var(--warning);}
+.sb-bueno{background:rgba(33,150,243,.12);color:var(--info);}
+.sb-excelente{background:rgba(76,175,80,.12);color:var(--success);}
+.score-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;}
+
+/* Beneficiarios */
+.benef-item{display:flex;align-items:center;gap:9px;padding:8px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;margin-bottom:6px;}
+.benef-avatar{width:30px;height:30px;background:var(--red-glow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.benef-info{flex:1;min-width:0;}
+.benef-name{font-size:12px;font-weight:600;}
+.benef-account{font-size:10px;color:var(--gray3);}
+.benef-delete{color:var(--danger);cursor:pointer;opacity:.6;font-size:13px;}
+.benef-delete:hover{opacity:1;}
+
+/* Account verify */
+.acct-verify{background:rgba(76,175,80,.07);border:1px solid rgba(76,175,80,.25);border-radius:7px;padding:7px 11px;display:flex;align-items:center;gap:7px;font-size:12px;margin-top:5px;}
+.acct-verify i{color:var(--success);}
+.acct-verify.err{background:rgba(244,67,54,.07);border-color:rgba(244,67,54,.25);}
+.acct-verify.err i{color:var(--danger);}
+
+/* recurrentes */
+.rec-item{display:flex;align-items:center;gap:11px;padding:11px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:7px;}
+.rec-info{flex:1;}
+.rec-title{font-size:13px;font-weight:600;}
+.rec-meta{font-size:11px;color:var(--gray3);}
+
+/* PIN */
+.pin-display{display:flex;gap:12px;justify-content:center;margin:14px 0;}
+.pin-dot{width:13px;height:13px;border-radius:50%;background:var(--border2);transition:background .15s;}
+.pin-dot.filled{background:var(--red);}
+.pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.pin-key{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:13px;text-align:center;cursor:pointer;font-size:17px;font-weight:600;transition:all .15s;color:var(--white);}
+.pin-key:hover{background:var(--bg4);border-color:var(--red);}
+.pin-key:active{transform:scale(.95);}
+.pin-key.del{font-size:13px;color:var(--gray3);}
+.pin-key.empty{visibility:hidden;}
+
+/* BUTTONS */
+.btn{font-family:var(--font);font-weight:500;border:none;border-radius:8px;padding:9px 18px;font-size:13px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px;position:relative;}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--gray2);}
+.btn-ghost:hover{border-color:var(--red);color:var(--white);}
+.btn-primary{background:var(--red);color:#fff;}
+.btn-primary:not(:disabled):hover{background:var(--red-dark);transform:translateY(-1px);}
+.btn-success{background:var(--success);color:#fff;}
+.btn-success:hover{background:#388E3C;}
+.btn-warning{background:var(--warning);color:#000;}
+.btn-warning:hover{background:#e6ac00;}
+.btn-info{background:var(--info);color:#fff;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-lg{padding:12px 26px;font-size:15px;}
+.btn-block{width:100%;justify-content:center;}
+.btn-sm{padding:5px 12px;font-size:12px;}
+
+/* FORMS */
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-group{margin-bottom:12px;}
+.form-group label{display:block;font-size:12px;color:var(--gray2);margin-bottom:4px;font-weight:500;}
+.form-control{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 13px;color:var(--white);font-family:var(--font);font-size:13px;outline:none;transition:all .2s;}
+.form-control:focus{border-color:var(--red);box-shadow:0 0 0 2px var(--red-glow);}
+.form-control.error{border-color:var(--danger);}
+.field-error{font-size:11px;color:var(--danger);margin-top:2px;}
+select.form-control{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 12px center;background-size:14px;padding-right:36px;}
+.ps-bar{height:3px;border-radius:2px;margin-top:4px;transition:all .2s;}
+.ps-weak{background:var(--danger);width:33%;}.ps-medium{background:var(--warning);width:66%;}.ps-strong{background:var(--success);width:100%;}
+
+/* MODALES */
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-lg);padding:26px;width:460px;max-width:calc(100vw - 24px);max-height:88vh;overflow-y:auto;z-index:300;opacity:0;visibility:hidden;transition:all .2s;box-shadow:0 24px 48px rgba(0,0,0,.6);}
+.modal.active{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);}
+.modal-close{position:absolute;top:12px;right:12px;width:28px;height:28px;background:var(--bg3);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gray2);transition:all .2s;}
+.modal-close:hover{background:var(--red);color:#fff;}
+.modal-logo{font-size:16px;font-weight:600;margin-bottom:4px;}
+.modal-sub{color:var(--gray3);font-size:12px;margin-bottom:16px;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:250;opacity:0;visibility:hidden;transition:all .2s;}
+.overlay.active{opacity:1;visibility:visible;}
+
+/* VOUCHER */
+.voucher{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:14px;}
+.voucher-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.voucher-row:last-child{border-bottom:none;font-weight:600;font-size:13px;}
+.voucher-row span:first-child{color:var(--gray3);}
+.voucher-ref{text-align:center;padding:10px;background:var(--bg4);border-radius:7px;margin-bottom:11px;}
+.voucher-ref small{display:block;font-size:10px;color:var(--gray3);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.voucher-ref strong{font-size:15px;letter-spacing:3px;}
+.voucher-ok{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px;background:rgba(76,175,80,.1);border-radius:7px;margin-bottom:11px;}
+.voucher-ok i{color:var(--success);font-size:16px;}
+.voucher-ok span{color:var(--success);font-weight:600;font-size:13px;}
+
+/* INFO BOXES */
+.info-box,.warn-box,.success-box{border-radius:8px;padding:9px 12px;display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-bottom:11px;}
+.info-box{background:rgba(33,150,243,.06);border:1px solid rgba(33,150,243,.2);color:var(--gray2);}
+.info-box i{color:var(--info);flex-shrink:0;margin-top:1px;}
+.warn-box{background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.2);color:var(--gray2);}
+.warn-box i{color:var(--warning);flex-shrink:0;margin-top:1px;}
+.success-box{background:rgba(76,175,80,.06);border:1px solid rgba(76,175,80,.2);color:var(--gray2);}
+.success-box i{color:var(--success);flex-shrink:0;margin-top:1px;}
+
+/* TABS */
+.tab-nav{display:flex;gap:3px;background:var(--bg3);padding:3px;border-radius:8px;margin-bottom:14px;}
+.tab-btn{flex:1;padding:6px;text-align:center;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:var(--gray3);transition:all .2s;border:none;background:transparent;}
+.tab-btn.on{background:var(--bg2);color:var(--white);}
+.tab-panel{display:none;}.tab-panel.on{display:block;}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:20px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--bg2);border-left:4px solid var(--red);border-radius:8px;padding:11px 15px;min-width:230px;max-width:300px;display:flex;align-items:center;gap:9px;box-shadow:0 8px 20px rgba(0,0,0,.5);animation:toastIn .3s ease;font-size:12px;}
+.toast.success{border-left-color:var(--success);}.toast.success i{color:var(--success);}
+.toast.error{border-left-color:var(--danger);}.toast.error i{color:var(--danger);}
+.toast.warning{border-left-color:var(--warning);}.toast.warning i{color:var(--warning);}
+.toast.info{border-left-color:var(--info);}.toast.info i{color:var(--info);}
+.toast i{font-size:15px;flex-shrink:0;color:var(--red);}
+@keyframes toastIn{from{transform:translateX(110%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-screen{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;display:none;align-items:center;flex-direction:column;justify-content:center;gap:12px;}
+.loading-screen.active{display:flex;}
+.spinner{width:36px;height:36px;border:2px solid var(--border2);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;}
+.loading-text{font-size:13px;color:var(--gray3);}
+
+/* FOOTER */
+.site-footer{background:var(--bg2);border-top:1px solid var(--border);padding:36px 24px 24px;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:28px;}
+.footer-col h4{font-size:13px;font-weight:600;margin-bottom:12px;}
+.footer-col a{display:block;font-size:12px;color:var(--gray3);text-decoration:none;margin-bottom:7px;cursor:pointer;transition:color .15s;}
+.footer-col a:hover{color:var(--white);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border);font-size:11px;color:var(--gray3);}
+
+/* UTILS */
+.divider{height:1px;background:var(--border);margin:14px 0;}
+.text-red{color:var(--red);}.text-gray{color:var(--gray3);}
+code{font-size:10px;background:var(--bg3);padding:1px 4px;border-radius:3px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:150;padding:5px 0 2px;}
+.mnav-items{display:flex;justify-content:space-around;}
+.mnav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer;color:var(--gray3);font-size:10px;font-weight:500;transition:color .15s;}
+.mnav-item i{font-size:18px;}
+.mnav-item.active,.mnav-item:hover{color:var(--red);}
+
+/* MOBILE sidebar overlay */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:140;}
+.sidebar-overlay.show{display:block;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .dash-grid{grid-template-columns:1fr;}
+  .cards-grid{grid-template-columns:1fr 1fr;}
+  .stat-cards{grid-template-columns:1fr 1fr;}
+  .resumen-grid{grid-template-columns:1fr 1fr;}
+  .steps-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main-content{margin-left:0;width:100%;}
+  .hamburger{display:block;}
+  .pub-nav{display:none;}
+  .mobile-nav{display:block;}
+  body{padding-bottom:68px;}
+  .toast-container{bottom:76px;}
+  .hero{padding:48px 20px 40px;}
+  .hero-title{font-size:38px;}
+  .cards-grid{grid-template-columns:1fr;}
+  .profile-grid{grid-template-columns:1fr;}
+  .form-row-2{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .quick-actions{grid-template-columns:repeat(2,1fr);}
+  .stat-cards{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hero-title{font-size:30px;}
+  .modal{padding:20px;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="header-inner">
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    <div class="logo" onclick="goTo('home')">GustLoans</div>
+
+    <!-- Nav público — solo visible sin sesión -->
+    <ul class="pub-nav" id="pubNav">
+      <li><a onclick="goTo('home')">Inicio</a></li>
+      <li><a onclick="goTo('cuentas')">Tipos de cuenta</a></li>
+      <li><a onclick="goTo('nosotros')">Nosotros</a></li>
+      <li><a onclick="goTo('contacto')">Contacto</a></li>
+    </ul>
+
+    <div class="header-right">
+      <button class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      <div id="navAuth">
+        <button class="btn btn-ghost btn-sm" onclick="openModal('login')" style="margin-right:6px">Ingresar</button>
+        <button class="btn btn-primary btn-sm" onclick="openAccountSelection()">Registrarse</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ SIDEBAR (solo logueado) ═══ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar" style="display:none">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Principal</div>
+    <div class="slink" data-view="dashboard" onclick="goTo('dashboard');closeSidebar()"><i class="fas fa-th-large"></i> Dashboard</div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Operaciones</div>
+    <div class="slink" onclick="openModal('deposito');closeSidebar()"><i class="fas fa-plus-circle"></i> Depositar</div>
+    <div class="slink" onclick="openModal('withdraw');closeSidebar()"><i class="fas fa-money-bill-wave"></i> Retirar</div>
+    <div class="slink" onclick="openModal('transferencia');closeSidebar()"><i class="fas fa-exchange-alt"></i> Transferir</div>
+    <div class="slink" onclick="openLoanModal();closeSidebar()"><i class="fas fa-hand-holding-usd"></i> Pedir préstamo</div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Mi actividad</div>
+    <div class="slink" data-view="historial" onclick="goTo('historial');closeSidebar()"><i class="fas fa-list-alt"></i> Movimientos</div>
+    <div class="slink" data-view="prestamos" onclick="goTo('prestamos');closeSidebar()"><i class="fas fa-file-invoice-dollar"></i> Mis préstamos</div>
+    <div class="slink" data-view="inversiones" onclick="goTo('inversiones');closeSidebar()"><i class="fas fa-piggy-bank"></i> Inversiones</div>
+  </div>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Cuenta</div>
+    <div class="slink" data-view="perfil" onclick="goTo('perfil');closeSidebar()"><i class="fas fa-user"></i> Mi perfil</div>
+    <div class="slink" data-view="notificaciones" onclick="goTo('notificaciones');closeSidebar()"><i class="fas fa-bell"></i> Notificaciones <span class="slink-badge" id="sidebarBadge" style="display:none">0</span></div>
+    <div class="slink" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</div>
+  </div>
+  <div class="sidebar-score" id="sidebarScore" style="display:none">
+    <div class="sidebar-score-label">Score crediticio</div>
+    <div class="sidebar-score-bar"><div class="sidebar-score-fill" id="sidebarScoreFill" style="width:0"></div></div>
+    <div class="sidebar-score-val" id="sidebarScoreVal">0/100</div>
+  </div>
+</aside>
+
+<!-- ═══ MOBILE NAV ═══ -->
+<nav class="mobile-nav" id="mobileNav" style="display:none">
+  <div class="mnav-items">
+    <div class="mnav-item" data-view="dashboard" onclick="goTo('dashboard')"><i class="fas fa-th-large"></i>Cuenta</div>
+    <div class="mnav-item" onclick="APP.user?.hasAccount?openModal('transferencia'):toast('Abrí una cuenta primero','warning')"><i class="fas fa-exchange-alt"></i>Transferir</div>
+    <div class="mnav-item" data-view="historial" onclick="goTo('historial')"><i class="fas fa-list"></i>Movimientos</div>
+    <div class="mnav-item" onclick="APP.user?.hasAccount?openLoanModal():toast('Abrí una cuenta primero','warning')"><i class="fas fa-hand-holding-usd"></i>Préstamos</div>
+    <div class="mnav-item" data-view="perfil" onclick="APP.user?goTo('perfil'):openModal('login')"><i class="fas fa-user"></i>Perfil</div>
+  </div>
+</nav>
+
+<div class="app-layout">
+<main id="mainContent" class="main-content full">
+
+<!-- ════════════════ VISTAS PÚBLICAS ════════════════ -->
+
+<!-- HOME -->
+<div id="view-home" class="view active">
+  <div class="hero">
+    <div class="hero-eyebrow">🇩🇴 Banca digital · República Dominicana</div>
+    <h1 class="hero-title">Tu banco en<br>el <span>bolsillo</span></h1>
+    <p class="hero-sub">Depósitos, retiros, transferencias y préstamos en pesos dominicanos. Sin filas, sin complicaciones.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary btn-lg" onclick="openAccountSelection()"><i class="fas fa-rocket"></i> Abrir cuenta gratis</button>
+      <button class="btn btn-ghost btn-lg" onclick="openModal('login')">Ya tengo cuenta</button>
+    </div>
+    <div class="hero-pills">
+      <span class="hpill"><i class="fas fa-bolt"></i>Transferencias gratis entre GL</span>
+      <span class="hpill"><i class="fas fa-shield-alt"></i>PIN de seguridad</span>
+      <span class="hpill"><i class="fas fa-piggy-bank"></i>Inversiones desde RD$1,000</span>
+      <span class="hpill"><i class="fas fa-chart-line"></i>Score crediticio propio</span>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="home-section-title">¿Cómo funciona?</div>
+    <div class="home-section-sub">Empezá a operar en 3 pasos</div>
+    <div class="steps-row">
+      <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Registrate</strong><span>Solo cédula dominicana y email. Sin visitar una sucursal.</span></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Verificá tu identidad</strong><span>Subí foto de tu cédula y una selfie. Proceso en minutos.</span></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Operá desde tu celular</strong><span>Depositá, transferí, pedí préstamos e invertí.</span></div></div>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="home-section-title">Todo lo que necesitás</div>
+    <div class="home-section-sub">Un solo lugar para tus finanzas</div>
+    <div class="cards-grid">
+      <div class="feat-card"><i class="fas fa-university"></i><h3>Cuentas de ahorro</h3><p>Básica, Premium y Empresarial. Interés mensual automático. Límites diarios según tu plan.</p></div>
+      <div class="feat-card"><i class="fas fa-exchange-alt"></i><h3>Transferencias</h3><p>Entre cuentas GustLoans gratis. A otros bancos por RD$35. Programá transferencias recurrentes.</p></div>
+      <div class="feat-card"><i class="fas fa-hand-holding-usd"></i><h3>Préstamos</h3><p>Personales, de negocio o empresarial. Tasa fija. Tabla de amortización completa. Cancelación anticipada.</p></div>
+      <div class="feat-card"><i class="fas fa-piggy-bank"></i><h3>Inversiones</h3><p>Plazo fijo de 30, 60 o 90 días. Hasta 8% anual. Capital + intereses acreditados automáticamente al vencer.</p></div>
+      <div class="feat-card"><i class="fas fa-shield-alt"></i><h3>Seguridad</h3><p>PIN de 4 dígitos, sesión de 30 min, bloqueo por intentos fallidos, historial de accesos y verificación KYC.</p></div>
+      <div class="feat-card"><i class="fas fa-users"></i><h3>Programa de referidos</h3><p>Código único por cliente. RD$150 para vos y tu amigo cuando abra su cuenta.</p></div>
+    </div>
+  </div>
+
+  <!-- FOOTER PÚBLICO -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>GustLoans</h4>
+          <a onclick="goTo('nosotros')">Sobre nosotros</a>
+          <a onclick="goTo('cuentas')">Tipos de cuenta</a>
+          <a onclick="goTo('contacto')">Contacto</a>
+        </div>
+        <div class="footer-col">
+          <h4>Productos</h4>
+          <a onclick="openModal('login')">Cuentas de ahorro</a>
+          <a onclick="openModal('login')">Préstamos</a>
+          <a onclick="openModal('login')">Inversiones</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a>Términos de uso</a>
+          <a>Política de privacidad</a>
+          <a>Preguntas frecuentes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <a><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a><i class="fas fa-envelope"></i> soporte@gustloans.com</a>
+          <a><i class="fas fa-clock"></i> Lun–Vie 8am–6pm</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 GustLoans · República Dominicana</span>
+        <span>Institución financiera regulada</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- TIPOS DE CUENTA -->
+<div id="view-cuentas" class="view">
+  <div class="container">
+    <div class="page-title">Tipos de cuenta</div>
+    <p class="page-sub">Elegí el plan que mejor se adapta a tus finanzas</p>
+    <div style="overflow-x:auto">
+      <table class="planes-table">
+        <thead>
+           <tr>
+            <th>Característica</th>
+            <th><span class="plan-badge pb-basic">BÁSICA</span></th>
+            <th><span class="plan-badge pb-premium">PREMIUM</span></th>
+            <th><span class="plan-badge pb-biz">EMPRESARIAL</span></th>
+           </tr>
+        </thead>
+        <tbody>
+           <tr><td>Costo mensual</td><td>Gratis</td><td>RD$299/mes</td><td>RD$799/mes</td></tr>
+           <tr><td>Saldo mínimo</td><td>RD$500</td><td>RD$5,000</td><td>RD$25,000</td></tr>
+           <tr><td>Interés anual sobre saldo</td><td>0.5%</td><td>2.5%</td><td>4.0%</td></tr>
+           <tr><td>Límite diario</td><td>RD$10,000</td><td>RD$25,000</td><td>RD$50,000</td></tr>
+           <tr><td>Tasa préstamo personal</td><td>25% anual</td><td>15% anual</td><td>10% anual</td></tr>
+           <tr><td>Tasa préstamo negocio</td><td>22% anual</td><td>13% anual</td><td>8% anual</td></tr>
+           <tr><td>Transferencias GL gratis</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+           <tr><td>Inversiones a plazo fijo</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+           <tr><td>Upgrade automático por score</td><td><span class="check">✓</span></td><td><span class="dash-">—</span></td><td><span class="dash-">—</span></td></tr>
+           <tr><td>RNC requerido</td><td><span class="dash-">—</span></td><td><span class="dash-">—</span></td><td><span class="check">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:24px;text-align:center">
+      <button class="btn btn-primary btn-lg" onclick="openAccountSelection()"><i class="fas fa-rocket"></i> Abrir mi cuenta ahora</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOSOTROS -->
+<div id="view-nosotros" class="view">
+  <div class="container">
+    <div class="page-title">Sobre GustLoans</div>
+    <p class="page-sub">Construyendo el futuro de la banca digital en República Dominicana</p>
+    <div style="max-width:700px">
+      <p style="color:var(--gray2);font-size:15px;line-height:1.8;margin-bottom:16px">GustLoans nació con la misión de hacer la banca dominicana más accesible, transparente y sin complicaciones. Sin filas, sin letra chica, sin comisiones ocultas.</p>
+      <p style="color:var(--gray2);font-size:15px;line-height:1.8;margin-bottom:36px">Ofrecemos cuentas de ahorro, transferencias, préstamos e inversiones 100% digitales. Todo desde tu celular, en pesos dominicanos.</p>
+      <div class="grid-3" style="text-align:center">
+        <div><div style="font-size:38px;font-weight:700;color:var(--red)">10k+</div><div style="color:var(--gray3);font-size:13px">Clientes activos</div></div>
+        <div><div style="font-size:38px;font-weight:700;color:var(--red)">2024</div><div style="color:var(--gray3);font-size:13px">Fundación</div></div>
+        <div><div style="font-size:38px;font-weight:700;color:var(--red)">24/7</div><div style="color:var(--gray3);font-size:13px">Disponibilidad</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div id="view-contacto" class="view">
+  <div class="container">
+    <div class="page-title">Contacto y soporte</div>
+    <p class="page-sub">Estamos disponibles para ayudarte</p>
+    <div class="cards-grid" style="max-width:700px">
+      <div class="feat-card" style="cursor:pointer" onclick="window.open('https://wa.me/18495730926')">
+        <i class="fab fa-whatsapp" style="color:#25D366"></i>
+        <h3>WhatsApp</h3>
+        <p>849-573-0926 · Respuesta en menos de 1 hora en horario hábil.</p>
+      </div>
+      <div class="feat-card">
+        <i class="fas fa-envelope"></i>
+        <h3>Email</h3>
+        <p>soporte@gustloans.com · Respuesta en 24 horas hábiles.</p>
+      </div>
+      <div class="feat-card">
+        <i class="fas fa-clock"></i>
+        <h3>Horario</h3>
+        <p>Lunes a viernes 8:00 AM – 6:00 PM. Sábados 9:00 AM – 1:00 PM.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ VISTAS PRIVADAS ════════════════ -->
+
+<!-- DASHBOARD -->
+<div id="view-dashboard" class="view">
+  <div class="container">
+    <div class="welcome-card" id="welcomeCard" style="display:none">
+      <h2 id="dashGreeting" style="font-size:22px;font-weight:600;margin-bottom:6px"></h2>
+      <p id="dashSub" style="font-size:13px;color:rgba(255,255,255,.75)"></p>
+    </div>
+
+    <div id="noAccountMsg" style="text-align:center;padding:60px 0;display:none">
+      <i class="fas fa-wallet" style="font-size:44px;color:var(--gray3);margin-bottom:14px;display:block"></i>
+      <h3 style="font-weight:400;margin-bottom:8px">Aún no tenés una cuenta</h3>
+      <p style="color:var(--gray2);margin-bottom:20px;font-size:13px">Abrí tu cuenta gratis en menos de 5 minutos</p>
+      <button class="btn btn-primary" onclick="openAccountSelection()">Abrir cuenta</button>
+    </div>
+
+    <div id="dashMain" style="display:none">
+      <div id="kycBanner" style="display:none"></div>
+      <div id="upgradeBanner" class="upgrade-banner" style="display:none">
+        <div><p><strong id="upgradeTxt"></strong></p><p id="upgradeDetail" style="font-size:11px;color:var(--gray3);margin-top:2px"></p></div>
+        <button class="btn btn-warning btn-sm" onclick="doUpgrade()"><i class="fas fa-arrow-up"></i> Subir plan</button>
+      </div>
+      <div id="onboardingCard" class="onboarding" style="display:none">
+        <div class="onboarding-title"><i class="fas fa-compass"></i> Primeros pasos</div>
+        <div class="onb-steps" id="onbSteps"></div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="balance-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between">
+              <div>
+                <div class="balance-label">Saldo disponible</div>
+                <div class="balance-amount" id="accountBalance">RD$0</div>
+                <div class="balance-meta"><span id="accountInfo"></span><span id="scoreDisplay"></span></div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="eyeBtn" onclick="toggleBalance()" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+
+          <div class="quick-actions" id="quickActions">
+            <div class="qa" onclick="openModal('deposito')"><i class="fas fa-plus-circle"></i><span>Depositar</span></div>
+            <div class="qa" onclick="openModal('withdraw')"><i class="fas fa-money-bill-wave"></i><span>Retirar</span></div>
+            <div class="qa" onclick="openModal('transferencia')"><i class="fas fa-exchange-alt"></i><span>Transferir</span></div>
+            <div class="qa" onclick="openLoanModal()"><i class="fas fa-hand-holding-usd"></i><span>Préstamo</span></div>
+          </div>
+
+          <div class="stat-cards" id="statCards"></div>
+          <div id="resumenMensual" class="resumen-card" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:13px;font-weight:600">Resumen del mes</span><span id="resumenMesLabel" style="font-size:11px;color:var(--gray3)"></span></div>
+            <div class="resumen-grid" id="resumenGrid"></div>
+          </div>
+          <div class="referral-strip" id="referralCard" style="display:none">
+            <div><p style="font-size:11px;color:var(--gray3);margin-bottom:4px">Tu código de referido</p><div class="ref-code" id="refCodeDisplay"></div></div>
+            <button class="btn btn-info btn-sm" onclick="copyRefCode()"><i class="fas fa-copy"></i> Copiar</button>
+          </div>
+        </div>
+        <div>
+          <div class="sec-header"><h3>Últimos movimientos</h3><button class="btn btn-ghost btn-sm" onclick="goTo('historial')"><i class="fas fa-history"></i> Ver todos</button></div>
+          <div class="tx-list" id="dashTxList"></div>
+          <div style="margin-top:16px" id="dashLoansPreview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORIAL -->
+<div id="view-historial" class="view">
+  <div class="container">
+    <div class="sec-header"><h1 class="page-title" style="margin-bottom:0">Movimientos</h1>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV()"><i class="fas fa-download"></i> CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn on" onclick="setFilter(this,'todos')">Todos</button>
+      <button class="filter-btn" onclick="setFilter(this,'deposito')">Depósitos</button>
+      <button class="filter-btn" onclick="setFilter(this,'retiro')">Retiros</button>
+      <button class="filter-btn" onclick="setFilter(this,'transferencia')">Transferencias</button>
+      <button class="filter-btn" onclick="setFilter(this,'prestamo')">Préstamos</button>
+      <button class="filter-btn" onclick="setFilter(this,'pago')">Pagos</button>
+      <button class="filter-btn" onclick="setFilter(this,'inversion')">Inversiones</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <input type="month" id="filtroMes" class="form-control" style="width:155px;padding:7px 11px;font-size:12px" onchange="renderHistorial()">
+      <input type="text" id="filtroBusca" class="form-control" style="width:195px;padding:7px 11px;font-size:12px" placeholder="Buscar..." oninput="renderHistorial()">
+    </div>
+    <div class="tx-list" id="historialList"></div>
+    <div id="historialEmpty" style="text-align:center;padding:28px;display:none;color:var(--gray3)">No hay movimientos con estos filtros.</div>
+    <div class="load-more-btn" id="loadMoreBtn" style="display:none"><button class="btn btn-ghost" onclick="loadMoreTx()"><i class="fas fa-chevron-down"></i> Cargar más</button></div>
+  </div>
+</div>
+
+<!-- MIS PRÉSTAMOS -->
+<div id="view-prestamos" class="view">
+  <div class="container">
+    <div class="sec-header">
+      <h1 class="page-title" style="margin-bottom:0">Mis préstamos</h1>
+      <button class="btn btn-primary btn-sm" onclick="openLoanModal()"><i class="fas fa-plus"></i> Solicitar préstamo</button>
+    </div>
+    <div id="noLoansMsg" style="text-align:center;padding:48px 0;color:var(--gray3)"><i class="fas fa-file-invoice-dollar" style="font-size:40px;display:block;margin-bottom:12px"></i><p>No tenés préstamos activos.</p></div>
+    <div class="loans-grid" id="loansList"></div>
+  </div>
+</div>
+
+<!-- INVERSIONES -->
+<div id="view-inversiones" class="view">
+  <div class="container">
+    <div class="sec-header">
+      <h1 class="page-title" style="margin-bottom:0">Mis inversiones</h1>
+      <button class="btn btn-primary btn-sm" onclick="openModal('nuevaInversion')"><i class="fas fa-plus"></i> Nueva inversión</button>
+    </div>
+    <div id="noInvMsg" style="text-align:center;padding:48px 0;color:var(--gray3)"><i class="fas fa-piggy-bank" style="font-size:40px;display:block;margin-bottom:12px"></i><p>No tenés inversiones activas.<br><small>Plazo fijo desde RD$1,000 · Hasta 8% anual</small></p></div>
+    <div id="inversionesList"></div>
+  </div>
+</div>
+
+<!-- PERFIL -->
+<div id="view-perfil" class="view">
+  <div class="container">
+    <div style="max-width:680px;margin:0 auto">
+      <div class="profile-header">
+        <div class="profile-avatar-big" id="profileAvatarBig" onclick="document.getElementById('avatarInput').click()">
+          <span id="profileAvatarInit">GL</span>
+          <div class="avatar-overlay"><i class="fas fa-camera"></i></div>
+        </div>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)">
+        <div class="profile-info">
+          <h2 id="profileName">—</h2>
+          <p id="profileEmail">—</p>
+          <p id="profileAccountType" style="margin-top:3px"></p>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" id="btnEditPerfil" onclick="toggleEditPerfil()"><i class="fas fa-pen"></i> Editar</button>
+          <button class="btn btn-primary btn-sm" id="btnSavePerfil" style="display:none" onclick="savePerfil()"><i class="fas fa-save"></i> Guardar</button>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <h3><i class="fas fa-id-card"></i> Verificación de identidad (KYC)</h3>
+        <div id="kycStatusBanner"></div>
+        <div id="kycSteps"></div>
+      </div>
+
+      <h3 style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--gray2)">Datos personales</h3>
+      <div class="profile-grid" id="profileGrid"></div>
+
+      <div class="sec-card" id="scoreSection" style="display:none">
+        <h3><i class="fas fa-chart-line"></i> Score crediticio</h3>
+        <div id="scoreContent"></div>
+      </div>
+
+      <div class="sec-card" id="referidosSec" style="display:none">
+        <h3><i class="fas fa-users"></i> Referidos</h3>
+        <div id="referidosContent"></div>
+      </div>
+
+      <div class="sec-card">
+        <h3><i class="fas fa-history"></i> Últimos accesos</h3>
+        <div class="tx-list" id="accessList"></div>
+      </div>
+
+      <div class="sec-card">
+        <h3><i class="fas fa-lock"></i> Cambiar contraseña</h3>
+        <div class="form-row-2">
+          <div class="form-group"><label>Contraseña actual</label><input type="password" class="form-control" id="passActual"><div class="field-error" id="passActualErr"></div></div>
+          <div class="form-group"><label>Nueva contraseña</label><input type="password" class="form-control" id="passNueva" oninput="checkPassStrength(this.value,'psBar')"><div class="ps-bar" id="psBar"></div><div class="field-error" id="passNuevaErr"></div></div>
+        </div>
+        <div class="form-group"><label>Confirmar nueva</label><input type="password" class="form-control" id="passConfirm"><div class="field-error" id="passConfirmErr"></div></div>
+        <button class="btn btn-primary" onclick="cambiarPassword()"><i class="fas fa-key"></i> Cambiar contraseña</button>
+      </div>
+
+      <div class="sec-card">
+        <h3><i class="fas fa-shield-alt"></i> PIN de seguridad</h3>
+        <p style="font-size:12px;color:var(--gray3);margin-bottom:12px">Se solicita en operaciones mayores a RD$2,000.</p>
+        <div id="pinConfigArea"></div>
+      </div>
+
+      <div class="sec-card">
+        <h3><i class="fas fa-sign-out-alt"></i> Sesión</h3>
+        <p style="font-size:12px;color:var(--gray3);margin-bottom:12px">Cierre automático a los 30 minutos de inactividad.</p>
+        <button class="btn btn-ghost" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICACIONES -->
+<div id="view-notificaciones" class="view">
+  <div class="container">
+    <div class="sec-header"><h1 class="page-title" style="margin-bottom:0">Notificaciones</h1><button class="btn btn-ghost btn-sm" onclick="marcarTodoLeido()"><i class="fas fa-check-double"></i> Todas leídas</button></div>
+    <div class="tx-list" id="notifList"></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- ═══ OVERLAYS ═══ -->
+<div class="overlay" id="overlay" onclick="checkOverlayClose()"></div>
+<div class="toast-container" id="toastContainer"></div>
+<div class="loading-screen" id="loader"><div class="spinner"></div><div class="loading-text" id="loaderText">Procesando...</div></div>
+
+<!-- MODALES (LOGIN, REGISTER, ETC) - MANTENIDOS IGUALES -->
+<div class="modal" id="modalLogin">
+  <button class="modal-close" onclick="closeModal('login')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">GustLoans</div>
+  <div class="modal-sub">Ingresá a tu cuenta</div>
+  <div class="form-group"><label>Email</label><input type="email" class="form-control" id="loginEmail" placeholder="tu@email.com" onkeydown="if(event.key==='Enter')doLogin()"><div class="field-error" id="loginEmailErr"></div></div>
+  <div class="form-group"><label>Contraseña</label><input type="password" class="form-control" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"><div class="field-error" id="loginPassErr"></div></div>
+  <div class="field-error" id="loginLockErr" style="margin-bottom:8px;font-size:12px"></div>
+  <button class="btn btn-primary btn-block" onclick="doLogin()">Ingresar</button>
+  <p style="text-align:center;font-size:12px;color:var(--gray3);margin-top:10px">¿No tenés cuenta? <a href="#" onclick="switchModal('register')" style="color:var(--red)">Registrate</a></p>
+  <p style="text-align:center;font-size:12px;margin-top:6px"><a href="#" onclick="switchModal('recovery')" style="color:var(--gray3)">Olvidé mi contraseña</a></p>
+</div>
+
+<div class="modal" id="modalRecovery">
+  <button class="modal-close" onclick="closeModal('recovery')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Recuperar acceso</div>
+  <div class="modal-sub">Verificamos tu identidad con tus datos de registro</div>
+  <div class="form-group"><label>Email de la cuenta</label><input type="email" class="form-control" id="recEmail"><div class="field-error" id="recEmailErr"></div></div>
+  <div class="form-group"><label>Número de cédula</label><input type="text" class="form-control" id="recCedula" placeholder="001-0000000-0" oninput="formatCedulaInput(this)"><div class="field-error" id="recCedulaErr"></div></div>
+  <div class="form-group"><label>Fecha de nacimiento</label><input type="date" class="form-control" id="recFecha"><div class="field-error" id="recFechaErr"></div></div>
+  <div class="divider"></div>
+  <div class="form-group"><label>Nueva contraseña</label><input type="password" class="form-control" id="recPass"><div class="field-error" id="recPassErr"></div></div>
+  <div class="form-group"><label>Confirmar nueva contraseña</label><input type="password" class="form-control" id="recPassConf"><div class="field-error" id="recPassConfErr"></div></div>
+  <button class="btn btn-primary btn-block" onclick="doRecovery()"><i class="fas fa-unlock"></i> Recuperar contraseña</button>
+  <p style="text-align:center;font-size:12px;color:var(--gray3);margin-top:10px"><a href="#" onclick="switchModal('login')" style="color:var(--gray3)">← Volver al login</a></p>
+</div>
+
+<div class="modal" id="modalRegister">
+  <button class="modal-close" onclick="closeModal('register')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Crear cuenta</div>
+  <div class="modal-sub">Completá tus datos</div>
+  <div class="form-row-2">
+    <div class="form-group"><label>Nombre *</label><input type="text" class="form-control" id="regNombre" placeholder="Juan"><div class="field-error" id="regNombreErr"></div></div>
+    <div class="form-group"><label>Apellido *</label><input type="text" class="form-control" id="regApellido" placeholder="Pérez"><div class="field-error" id="regApellidoErr"></div></div>
+  </div>
+  <div class="form-group"><label>Cédula dominicana * (001-0000000-0)</label><input type="text" class="form-control" id="regCedula" placeholder="001-0000000-0" oninput="formatCedulaInput(this)"><div class="field-error" id="regCedulaErr"></div></div>
+  <div class="form-group"><label>Email *</label><input type="email" class="form-control" id="regEmail"><div class="field-error" id="regEmailErr"></div></div>
+  <div class="form-row-2">
+    <div class="form-group"><label>Teléfono * (809/829/849)</label><input type="tel" class="form-control" id="regTel" placeholder="849-555-1234" oninput="formatPhoneInput(this)"><div class="field-error" id="regTelErr"></div></div>
+    <div class="form-group"><label>Tel. emergencia</label><input type="tel" class="form-control" id="regTelEmerg" placeholder="809-555-5678" oninput="formatPhoneInput(this)"></div>
+  </div>
+  <div class="form-row-2">
+    <div class="form-group"><label>Dirección *</label><input type="text" class="form-control" id="regDir"><div class="field-error" id="regDirErr"></div></div>
+    <div class="form-group"><label>Ciudad *</label><input type="text" class="form-control" id="regCiudad" placeholder="Santo Domingo"><div class="field-error" id="regCiudadErr"></div></div>
+  </div>
+  <div class="form-row-2">
+    <div class="form-group"><label>Fecha de nacimiento *</label><input type="date" class="form-control" id="regFechaNac"><div class="field-error" id="regFechaNacErr"></div></div>
+    <div class="form-group"><label>Ocupación *</label><input type="text" class="form-control" id="regOcupacion"><div class="field-error" id="regOcupacionErr"></div></div>
+  </div>
+  <div class="form-row-2">
+    <div class="form-group"><label>Empresa *</label><input type="text" class="form-control" id="regEmpresa"><div class="field-error" id="regEmpresaErr"></div></div>
+    <div class="form-group"><label>Ingresos mensuales (RD$) *</label><input type="number" class="form-control" id="regIngresos" placeholder="25000" min="3000"><div class="field-error" id="regIngresosErr"></div></div>
+  </div>
+  <div class="form-group"><label>Código de referido (opcional)</label><input type="text" class="form-control" id="regRefCode" placeholder="GL-XXXX"></div>
+  <div class="form-group"><label>Contraseña * (mín. 6 caracteres)</label><input type="password" class="form-control" id="regPass" oninput="checkPassStrength(this.value,'regPsBar')"><div class="ps-bar" id="regPsBar"></div><div class="field-error" id="regPassErr"></div></div>
+  <div class="form-group"><label>Confirmar contraseña *</label><input type="password" class="form-control" id="regPassConfirm"><div class="field-error" id="regPassConfirmErr"></div></div>
+  <p style="font-size:11px;color:var(--gray3);margin-bottom:10px">* Campos obligatorios</p>
+  <button class="btn btn-primary btn-block" onclick="doRegister()">Crear cuenta</button>
+  <p style="text-align:center;font-size:12px;color:var(--gray3);margin-top:10px">¿Ya tenés cuenta? <a href="#" onclick="switchModal('login')" style="color:var(--red)">Ingresá</a></p>
+</div>
+
+<div class="modal" id="modalKyc" style="width:520px">
+  <button class="modal-close" onclick="closeModal('kyc')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Verificación de identidad</div>
+  <div class="modal-sub">Necesitamos verificar tu identidad para activar tu cuenta</div>
+  <div class="kyc-step" id="kycStep1">
+    <div class="kyc-num">1</div>
+    <div class="kyc-info" style="flex:1">
+      <h4>Foto de cédula — frente</h4>
+      <p>Asegurate que el texto sea legible y la foto esté bien iluminada</p>
+      <div class="upload-area" style="margin-top:8px" onclick="document.getElementById('kycCedFrente').click()">
+        <i class="fas fa-id-card"></i>
+        <p>Tocá para subir o tomar foto</p>
+        <small>JPG/PNG · 50KB–5MB · mín. 400×300px</small>
+      </div>
+      <input type="file" id="kycCedFrente" accept="image/*" style="display:none" onchange="handleKycPhoto(this,'frente')">
+      <img id="prevFrente" class="kyc-preview" alt="Cédula frente">
+      <div class="field-error" id="kycFrenteErr"></div>
+    </div>
+  </div>
+  <div class="kyc-step" id="kycStep2">
+    <div class="kyc-num">2</div>
+    <div class="kyc-info" style="flex:1">
+      <h4>Foto de cédula — reverso</h4>
+      <p>El reverso con código de barras y información adicional</p>
+      <div class="upload-area" style="margin-top:8px" onclick="document.getElementById('kycCedReverso').click()">
+        <i class="fas fa-id-card"></i>
+        <p>Tocá para subir o tomar foto</p>
+        <small>JPG/PNG · 50KB–5MB · mín. 400×300px</small>
+      </div>
+      <input type="file" id="kycCedReverso" accept="image/*" style="display:none" onchange="handleKycPhoto(this,'reverso')">
+      <img id="prevReverso" class="kyc-preview" alt="Cédula reverso">
+      <div class="field-error" id="kycReversoErr"></div>
+    </div>
+  </div>
+  <div class="kyc-step" id="kycStep3">
+    <div class="kyc-num">3</div>
+    <div class="kyc-info" style="flex:1">
+      <h4>Selfie del titular</h4>
+      <p>Foto clara de tu rostro. Buena iluminación, sin lentes oscuros</p>
+      <div class="upload-area" style="margin-top:8px" onclick="document.getElementById('kycSelfie').click()">
+        <i class="fas fa-camera"></i>
+        <p>Tocá para tomar selfie o subir foto</p>
+        <small>JPG/PNG · 50KB–5MB · mín. 300×300px</small>
+      </div>
+      <input type="file" id="kycSelfie" accept="image/*" capture="user" style="display:none" onchange="handleKycPhoto(this,'selfie')">
+      <img id="prevSelfie" class="kyc-preview" alt="Selfie">
+      <div class="field-error" id="kycSelfieErr"></div>
+    </div>
+  </div>
+  <div class="info-box" style="margin-top:12px"><i class="fas fa-info-circle"></i> Tus documentos se guardan de forma segura y solo se usan para verificar tu identidad.</div>
+  <button class="btn btn-primary btn-block" id="btnEnviarKyc" onclick="enviarKyc()"><i class="fas fa-check-circle"></i> Enviar verificación</button>
+</div>
+
+<div class="modal" id="modalAccount">
+  <button class="modal-close" onclick="closeModal('account')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Elegí tu cuenta</div>
+  <div class="modal-sub">Podés subir de plan cuando tu score lo justifique</div>
+  <div style="display:flex;flex-direction:column;gap:9px">
+    <div style="padding:13px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;cursor:pointer" id="optBasicaM" onclick="selAccType('basica')">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span class="plan-badge pb-basic">BÁSICA</span><span style="font-weight:600">RD$500</span></div>
+      <p style="font-size:11px;color:var(--gray3)">Saldo mínimo RD$500 · 0.5% interés · Límite RD$10,000/día · Sin costo mensual</p>
+    </div>
+    <div style="padding:13px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;cursor:pointer" id="optPremiumM" onclick="selAccType('premium')">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span class="plan-badge pb-premium">PREMIUM</span><span style="font-weight:600">RD$5,000</span></div>
+      <p style="font-size:11px;color:var(--gray3)">Saldo mínimo RD$5,000 · 2.5% interés · Límite RD$25,000/día · RD$299/mes</p>
+    </div>
+    <div style="padding:13px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;cursor:pointer" id="optEmpresarialM" onclick="selAccType('empresarial')">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span class="plan-badge pb-biz">EMPRESARIAL</span><span style="font-weight:600">RD$25,000</span></div>
+      <p style="font-size:11px;color:var(--gray3)">Saldo mínimo RD$25,000 · 4% interés · Límite RD$50,000/día · RD$799/mes · RNC requerido</p>
+    </div>
+  </div>
+  <div id="rncField" style="display:none;margin-top:11px">
+    <div class="form-group"><label>RNC de la empresa *</label><input type="text" class="form-control" id="rncInput" placeholder="1-31-12345-6"><div class="field-error" id="rncErr"></div></div>
+  </div>
+  <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="confirmAccount()">Confirmar cuenta</button>
+</div>
+
+<div class="modal" id="modalDeposito" data-dirty="0">
+  <button class="modal-close" onclick="tryClose('deposito')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Depositar</div>
+  <div class="modal-sub">El saldo se acredita de inmediato</div>
+  <div class="form-group"><label>Canal</label><select class="form-control" id="depositoCanal"><option value="efectivo">Efectivo en ventanilla</option><option value="transferencia_ext">Transferencia desde otro banco</option><option value="cheque">Cheque</option></select></div>
+  <div class="form-group"><label>Monto (RD$)</label><input type="number" class="form-control" id="depositoMonto" min="100" placeholder="1000" oninput="setDirty('deposito')"><div class="field-error" id="depositoErr"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px">
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('depositoMonto',500)">RD$500</button>
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('depositoMonto',1000)">RD$1,000</button>
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('depositoMonto',5000)">RD$5,000</button>
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('depositoMonto',10000)">RD$10,000</button>
+  </div>
+  <div class="form-group"><label>Descripción (opcional)</label><input type="text" class="form-control" id="depositoDesc" placeholder="Nómina enero"></div>
+  <button class="btn btn-success btn-block" id="btnDepositar" onclick="processDeposito()"><i class="fas fa-plus-circle"></i> Confirmar depósito</button>
+</div>
+
+<div class="modal" id="modalWithdraw" data-dirty="0">
+  <button class="modal-close" onclick="tryClose('withdraw')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Retirar</div>
+  <div class="modal-sub">PIN requerido para montos mayores a RD$2,000</div>
+  <div class="form-group"><label>Monto (RD$)</label><input type="number" class="form-control" id="withdrawAmount" min="100" placeholder="1000" oninput="setDirty('withdraw')"><div class="field-error" id="withdrawAmountErr"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px">
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('withdrawAmount',1000)">RD$1,000</button>
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('withdrawAmount',5000)">RD$5,000</button>
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('withdrawAmount',10000)">RD$10,000</button>
+    <button class="btn btn-ghost btn-sm btn-block" onclick="qset('withdrawAmount',25000)">RD$25,000</button>
+  </div>
+  <div class="info-box"><i class="fas fa-info-circle"></i> Límite diario: <strong id="withdrawLimitTxt">—</strong> · Usado hoy: <strong id="withdrawUsedTxt">RD$0</strong></div>
+  <div class="form-group"><label>Descripción (opcional)</label><input type="text" class="form-control" id="withdrawDesc" placeholder="Gastos personales"></div>
+  <button class="btn btn-primary btn-block" id="btnRetirar" onclick="processWithdraw()"><i class="fas fa-money-bill-wave"></i> Retirar</button>
+</div>
+
+<div class="modal" id="modalTransferencia" data-dirty="0">
+  <button class="modal-close" onclick="tryClose('transferencia')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Transferir</div>
+  <div class="modal-sub">PIN requerido para montos mayores a RD$2,000</div>
+  <div class="tab-nav">
+    <button class="tab-btn on" onclick="switchTransTab('gl',this)">GustLoans (gratis)</button>
+    <button class="tab-btn" onclick="switchTransTab('ext',this)">Otro banco (+RD$35)</button>
+  </div>
+  <div id="benefSection" style="display:none;margin-bottom:11px">
+    <p style="font-size:11px;color:var(--gray3);margin-bottom:6px">Beneficiarios frecuentes:</p>
+    <div id="benefList"></div>
+  </div>
+  <div class="tab-panel on" id="tabGL">
+    <div class="form-group">
+      <label>Número de cuenta GustLoans</label>
+      <div style="display:flex;gap:7px"><input type="text" class="form-control" id="transDestGL" placeholder="GL12345678" oninput="debVerify();setDirty('transferencia')" style="flex:1"><button class="btn btn-ghost btn-sm" onclick="verifyAccount()"><i class="fas fa-search"></i></button></div>
+      <div id="transVerifyResult"></div>
+      <div class="field-error" id="transDestGLErr"></div>
+    </div>
+  </div>
+  <div class="tab-panel" id="tabExt">
+    <div class="form-group"><label>Banco destino</label>
+      <select class="form-control" id="transBanco">
+        <option value="">-- Seleccioná --</option>
+        <option>Banco Popular Dominicano</option><option>Banreservas</option>
+        <option>Banco BHD León</option><option>Scotiabank RD</option>
+        <option>Banco Santa Cruz</option><option>Banco Caribe</option>
+        <option>Banesco RD</option><option>Otro banco dominicano</option>
+      </select><div class="field-error" id="transBancoErr"></div>
+    </div>
+    <div class="form-group"><label>Número de cuenta</label><input type="text" class="form-control" id="transDestExt" oninput="setDirty('transferencia')"><div class="field-error" id="transDestExtErr"></div></div>
+    <div class="form-group"><label>Nombre del beneficiario</label><input type="text" class="form-control" id="transNombreExt"></div>
+  </div>
+  <div class="form-group"><label>Monto (RD$)</label><input type="number" class="form-control" id="transMonto" min="100" placeholder="1000" oninput="setDirty('transferencia')"><div class="field-error" id="transMontoErr"></div></div>
+  <div class="form-group"><label>Concepto *</label><input type="text" class="form-control" id="transConcepto" placeholder="Pago alquiler" oninput="setDirty('transferencia')"><div class="field-error" id="transConceptoErr"></div></div>
+  <div style="display:flex;align-items:center;gap:7px;margin-bottom:11px">
+    <input type="checkbox" id="saveBenef" style="width:15px;height:15px;cursor:pointer">
+    <label for="saveBenef" style="font-size:12px;cursor:pointer">Guardar como beneficiario frecuente</label>
+  </div>
+  <div class="info-box"><i class="fas fa-info-circle"></i> Límite diario: <strong id="transLimitTxt">—</strong> · Usado: <strong id="transUsedTxt">RD$0</strong></div>
+  <button class="btn btn-primary btn-block" id="btnTransferir" onclick="processTransferencia()"><i class="fas fa-paper-plane"></i> Enviar transferencia</button>
+</div>
+
+<div class="modal" id="modalLoan">
+  <button class="modal-close" onclick="closeModal('loan')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Solicitar préstamo</div>
+  <div class="modal-sub">Tasa fija según tipo de cuenta y score crediticio</div>
+  <div class="form-group"><label>Tipo</label><select class="form-control" id="loanTipo" onchange="updateLoanSim()"><option value="personal">Personal (hasta RD$150,000)</option><option value="negocio">Negocio (hasta RD$500,000)</option><option value="empresa">Empresa (hasta RD$2,000,000)</option></select></div>
+  <div class="form-group"><label>Monto (RD$)</label><input type="number" class="form-control" id="loanAmount" placeholder="50000" min="5000" oninput="updateLoanSim()"><div class="field-error" id="loanAmountErr"></div></div>
+  <div class="form-group"><label>Plazo</label><select class="form-control" id="loanPlazo" onchange="updateLoanSim()"><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option><option value="48">48 meses</option><option value="60">60 meses</option></select></div>
+  <div class="form-group"><label>Propósito</label><select class="form-control" id="loanPurpose"><option value="">-- Seleccioná --</option><option>Gastos personales</option><option>Vehículo</option><option>Educación</option><option>Salud</option><option>Mejoras al hogar</option><option>Capital de trabajo</option><option>Expansión de negocio</option><option>Otro</option></select></div>
+  <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:11px">
+    <p style="font-size:11px;font-weight:600;margin-bottom:7px;color:var(--gray2)">Simulación</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Tasa anual fija</div><div style="font-weight:600;font-size:13px" id="simTasa">—</div></div>
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Cuota mensual</div><div style="font-weight:600;font-size:13px;color:var(--warning)" id="simCuota">—</div></div>
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Total a pagar</div><div style="font-weight:600;font-size:13px" id="simTotal">—</div></div>
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Interés total</div><div style="font-weight:600;font-size:13px;color:var(--danger)" id="simInteres">—</div></div>
+    </div>
+  </div>
+  <div id="loanCapWarn" class="warn-box" style="display:none"><i class="fas fa-exclamation-triangle"></i><span id="loanCapMsg"></span></div>
+  <div id="loanMaxWarn" class="warn-box" style="display:none"><i class="fas fa-ban"></i><span id="loanMaxMsg"></span></div>
+  <button class="btn btn-primary btn-block" onclick="requestLoan()"><i class="fas fa-paper-plane"></i> Solicitar préstamo</button>
+</div>
+
+<div class="modal" id="modalAmort" style="width:620px">
+  <button class="modal-close" onclick="closeModal('amort')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo" id="amortTitle">Préstamo</div>
+  <div class="modal-sub" id="amortSub"></div>
+  <div id="amortStats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px"></div>
+  <div id="amortBtns" style="margin-bottom:11px"></div>
+  <div class="amort-wrap"><table class="amort-table"><thead>霸<th>#</th><th>Vencimiento</th><th>Cuota</th><th>Capital</th><th>Interés</th><th>Saldo</th><th>Estado</th><th></th> </thead><tbody id="amortTbody"></tbody>  </table></div>
+</div>
+
+<div class="modal" id="modalCancelLoan">
+  <button class="modal-close" onclick="closeModal('cancelLoan')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Cancelar préstamo</div>
+  <div class="modal-sub">Pago anticipado total del capital restante</div>
+  <div id="cancelLoanBody"></div>
+  <button class="btn btn-danger btn-block" id="btnCancelLoan" onclick="confirmCancelLoan()"><i class="fas fa-times-circle"></i> Confirmar cancelación</button>
+</div>
+
+<div class="modal" id="modalVoucher">
+  <button class="modal-close" onclick="closeModal('voucher')"><i class="fas fa-times"></i></button>
+  <div class="voucher-ok"><i class="fas fa-check-circle"></i><span id="voucherTitle">Operación exitosa</span></div>
+  <div class="voucher-ref"><small>Referencia</small><strong id="voucherRef">#GL-0000000</strong></div>
+  <div class="voucher" id="voucherBody"></div>
+  <div style="display:flex;gap:7px;margin-top:11px">
+    <button class="btn btn-ghost" style="flex:1" onclick="copyRef()"><i class="fas fa-copy"></i> Copiar</button>
+    <button class="btn btn-ghost" style="flex:1" onclick="shareWA()"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+    <button class="btn btn-primary" style="flex:1" onclick="closeModal('voucher')"><i class="fas fa-check"></i> Listo</button>
+  </div>
+</div>
+
+<div class="modal" id="modalPin" style="width:330px">
+  <div class="modal-logo" id="pinTitle">PIN de seguridad</div>
+  <div class="modal-sub" id="pinSub">Ingresá tu PIN de 4 dígitos</div>
+  <div class="pin-display" id="pinDisplay">
+    <div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div>
+    <div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>
+  </div>
+  <div class="field-error" id="pinErr" style="text-align:center;margin-bottom:7px"></div>
+  <div class="pin-keypad">
+    <div class="pin-key" onclick="pinKey('1')">1</div><div class="pin-key" onclick="pinKey('2')">2</div><div class="pin-key" onclick="pinKey('3')">3</div>
+    <div class="pin-key" onclick="pinKey('4')">4</div><div class="pin-key" onclick="pinKey('5')">5</div><div class="pin-key" onclick="pinKey('6')">6</div>
+    <div class="pin-key" onclick="pinKey('7')">7</div><div class="pin-key" onclick="pinKey('8')">8</div><div class="pin-key" onclick="pinKey('9')">9</div>
+    <div class="pin-key empty"></div><div class="pin-key" onclick="pinKey('0')">0</div><div class="pin-key del" onclick="pinDel()"><i class="fas fa-backspace"></i></div>
+  </div>
+  <button class="btn btn-ghost btn-block" style="margin-top:9px" onclick="pinCancel()">Cancelar</button>
+</div>
+
+<div class="modal" id="modalNuevaInversion">
+  <button class="modal-close" onclick="closeModal('nuevaInversion')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Nueva inversión</div>
+  <div class="modal-sub">Plazo fijo con tasa garantizada</div>
+  <div class="form-group"><label>Plazo</label>
+    <select class="form-control" id="invPlazo" onchange="updateInvSim()">
+      <option value="30">30 días — 5% anual</option>
+      <option value="60">60 días — 6.5% anual</option>
+      <option value="90">90 días — 8% anual</option>
+    </select>
+  </div>
+  <div class="form-group"><label>Monto (RD$)</label><input type="number" class="form-control" id="invMonto" min="1000" placeholder="5000" oninput="updateInvSim()"><div class="field-error" id="invMontoErr"></div></div>
+  <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:11px">
+    <p style="font-size:11px;font-weight:600;margin-bottom:7px;color:var(--gray2)">Proyección</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Tasa anual</div><div style="font-weight:600;font-size:13px;color:var(--info)" id="invSimTasa">—</div></div>
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Ganancia</div><div style="font-weight:600;font-size:13px;color:var(--success)" id="invSimGanancia">—</div></div>
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Vence</div><div style="font-weight:600;font-size:13px" id="invSimVence">—</div></div>
+      <div><div style="font-size:10px;color:var(--gray3);margin-bottom:2px">Total al vencer</div><div style="font-weight:600;font-size:13px;color:var(--success)" id="invSimTotal">—</div></div>
+    </div>
+  </div>
+  <div class="warn-box"><i class="fas fa-lock"></i> El monto queda bloqueado hasta el vencimiento.</div>
+  <button class="btn btn-info btn-block" onclick="crearInversion()"><i class="fas fa-piggy-bank"></i> Invertir</button>
+</div>
+
+<div class="modal" id="modalRecurrente">
+  <button class="modal-close" onclick="closeModal('recurrente')"><i class="fas fa-times"></i></button>
+  <div class="modal-logo">Transferencia recurrente</div>
+  <div class="modal-sub">Se ejecuta automáticamente cada mes en el día indicado</div>
+  <div class="form-group"><label>Cuenta destino GustLoans</label><input type="text" class="form-control" id="recurrDestino" placeholder="GL12345678" oninput="debVerifyRec()"><div id="recurrVerify"></div><div class="field-error" id="recurrDestinoErr"></div></div>
+  <div class="form-row-2">
+    <div class="form-group"><label>Monto (RD$)</label><input type="number" class="form-control" id="recurrMonto" placeholder="3000" min="100"><div class="field-error" id="recurrMontoErr"></div></div>
+    <div class="form-group"><label>Día del mes (1–28)</label><input type="number" class="form-control" id="recurrDia" placeholder="15" min="1" max="28"><div class="field-error" id="recurrDiaErr"></div></div>
+  </div>
+  <div class="form-group"><label>Concepto</label><input type="text" class="form-control" id="recurrConcepto" placeholder="Alquiler mensual"></div>
+  <button class="btn btn-primary btn-block" onclick="crearRecurrente()"><i class="fas fa-redo"></i> Programar</button>
+</div>
+
+<script>
+'use strict';
+// ═══════ CONFIG ═══════
+const API_BASE = 'http://localhost:8001/api';
+const ACC={
+  basica:     {name:'Básica',     min:500,   interest:.5,  limit:10000,color:'pb-basic',   lr:{personal:25,negocio:22,empresa:20},fee:0  },
+  premium:    {name:'Premium',    min:5000,  interest:2.5, limit:25000,color:'pb-premium',  lr:{personal:15,negocio:13,empresa:12},fee:299},
+  empresarial:{name:'Empresarial',min:25000, interest:4,   limit:50000,color:'pb-biz',      lr:{personal:10,negocio:8, empresa:7 },fee:799}
+};
+const LMAX={personal:150000,negocio:500000,empresa:2000000};
+const LMIN={personal:5000,negocio:20000,empresa:100000};
+const PIN_THR=2000,SESS_TO=30*60*1000,MAX_ATT=5,COM_EXT=35,REFERRAL_BON=150,TX_PAGE=20;
+const INV_RATES={30:5,60:6.5,90:8};
+const PRIV_VIEWS=['dashboard','historial','prestamos','inversiones','perfil','notificaciones'];
+
+// ═══════ STATE ═══════
+let APP={
+  user:null,
+  transactions:[],
+  notifications:[],
+  beneficiarios:[],
+  inversiones:[],
+  recurrentes:[],
+  filter:'todos',
+  transTab:'gl',
+  sessionTimer:null,
+  processing:false,
+  pinBuffer:'',
+  pinCallback:null,
+  pinMode:'verify',
+  _pinFirst:null,
+  verifiedDest:null,
+  verifiedRec:null,
+  loginAttempts:0,
+  loginLocked:false,
+  balanceHidden:false,
+  txPage:1,
+  lastOpTime:0,
+  loanForCancel:null,
+  kyc:{frente:null,reverso:null,selfie:null}
+};
+
+// ═══════ STORAGE ═══════
+const SK={u:'gl5_u',s:'gl5_s',tx:'gl5_tx',n:'gl5_n',ac:'gl5_ac',bf:'gl5_bf',inv:'gl5_inv',rec:'gl5_rec'};
+const SU=v=>localStorage.setItem(SK.u,JSON.stringify(v));
+const GU=()=>{try{return JSON.parse(localStorage.getItem(SK.u))||{}}catch{return{}}};
+const SS=v=>localStorage.setItem(SK.s,JSON.stringify({...v,_ts:Date.now()}));
+const GS=()=>{try{const s=JSON.parse(localStorage.getItem(SK.s));if(!s)return null;if(Date.now()-s._ts>SESS_TO){localStorage.removeItem(SK.s);return null}return s}catch{return null}};
+const CS=()=>localStorage.removeItem(SK.s);
+const GTX=e=>{try{return(JSON.parse(localStorage.getItem(SK.tx))||{})[e]||[]}catch{return[]}};
+const STX=(e,v)=>{const a=JSON.parse(localStorage.getItem(SK.tx)||'{}');a[e]=v;localStorage.setItem(SK.tx,JSON.stringify(a))};
+const GN=e=>{try{return(JSON.parse(localStorage.getItem(SK.n))||{})[e]||[]}catch{return[]}};
+const SN=(e,v)=>{const a=JSON.parse(localStorage.getItem(SK.n)||'{}');a[e]=v;localStorage.setItem(SK.n,JSON.stringify(a))};
+const GAC=e=>{try{return(JSON.parse(localStorage.getItem(SK.ac))||{})[e]||[]}catch{return[]}};
+const SAC=(e,v)=>{const a=JSON.parse(localStorage.getItem(SK.ac)||'{}');a[e]=v.slice(0,10);localStorage.setItem(SK.ac,JSON.stringify(a))};
+const GBF=e=>{try{return(JSON.parse(localStorage.getItem(SK.bf))||{})[e]||[]}catch{return[]}};
+const SBF=(e,v)=>{const a=JSON.parse(localStorage.getItem(SK.bf)||'{}');a[e]=v;localStorage.setItem(SK.bf,JSON.stringify(a))};
+const GINV=e=>{try{return(JSON.parse(localStorage.getItem(SK.inv))||{})[e]||[]}catch{return[]}};
+const SINV=(e,v)=>{const a=JSON.parse(localStorage.getItem(SK.inv)||'{}');a[e]=v;localStorage.setItem(SK.inv,JSON.stringify(a))};
+const GREC=e=>{try{return(JSON.parse(localStorage.getItem(SK.rec))||{})[e]||[]}catch{return[]}};
+const SREC=(e,v)=>{const a=JSON.parse(localStorage.getItem(SK.rec)||'{}');a[e]=v;localStorage.setItem(SK.rec,JSON.stringify(a))};
+
+// ═══════ UTILS ═══════
+const fmt=n=>'RD$'+Math.round(n).toLocaleString('es-DO');
+const fmtD=d=>new Date(d).toLocaleDateString('es-DO');
+const fmtDT=d=>new Date(d).toLocaleString('es-DO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const today=()=>new Date().toISOString().slice(0,10);
+const genRef=()=>'GL'+Date.now().toString(36).toUpperCase().slice(-6)+(Math.random()*999|0).toString(36).toUpperCase();
+function genAccNum(){const u=GU();let n,t=0;do{n='GL'+Math.floor(10000000+Math.random()*90000000);t++;}while(Object.values(u).some(x=>x.accountNumber===n)&&t<50);return n;}
+function genRefCode(n){return'GL-'+(n.slice(0,2).toUpperCase()+(Math.floor(1000+Math.random()*9000)));}
+const calcCuota=(m,p,t)=>{const tm=(t/12)/100,f=Math.pow(1+tm,p);return m*tm*f/(f-1)};
+function hashPass(p){let h=0;for(let i=0;i<p.length;i++){h=((h<<5)-h)+p.charCodeAt(i);h|=0;}return h.toString(36)+'|'+p.length;}
+function formatCedula(v){const n=v.replace(/\D/g,'');if(n.length<=3)return n;if(n.length<=10)return`${n.slice(0,3)}-${n.slice(3)}`;return`${n.slice(0,3)}-${n.slice(3,10)}-${n.slice(10,11)}`;}
+function formatPhone(v){const n=v.replace(/\D/g,'');if(n.length<=3)return n;if(n.length<=6)return`${n.slice(0,3)}-${n.slice(3)}`;return`${n.slice(0,3)}-${n.slice(3,6)}-${n.slice(6,10)}`;}
+function formatCedulaInput(i){const p=i.selectionStart,ol=i.value.length;i.value=formatCedula(i.value);try{i.setSelectionRange(p+(i.value.length-ol),p+(i.value.length-ol))}catch{}}
+function formatPhoneInput(i){const p=i.selectionStart,ol=i.value.length;i.value=formatPhone(i.value);try{i.setSelectionRange(p+(i.value.length-ol),p+(i.value.length-ol))}catch{}}
+function getDailyUsed(){const t=today();return APP.transactions.filter(tx=>tx.date.startsWith(t)&&(tx.type==='retiro'||tx.type==='transferencia')).reduce((s,tx)=>s+Math.abs(tx.amount),0);}
+function checkPassStrength(p,bid){const b=document.getElementById(bid);if(!b||!p){if(b)b.className='';return;}const l=/[a-zA-Z]/.test(p),n=/\d/.test(p),s=/[!@#$%^&*]/.test(p);b.className='ps-bar '+(p.length>=8&&l&&n&&s?'ps-strong':p.length>=6&&l&&n?'ps-medium':'ps-weak');}
+function rateOk(){const now=Date.now();if(now-APP.lastOpTime<1500){toast('Esperá un momento','warning');return false;}APP.lastOpTime=now;return true;}
+function setDirty(id){document.getElementById('modal'+cap(id))?.setAttribute('data-dirty','1');}
+function qset(id,v){document.getElementById(id).value=v;}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+// ═══════ API CALLS ═══════
+async function apiCall(endpoint, method = 'GET', data = null) {
+    const url = `${API_BASE}${endpoint}`;
+    const options = {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    };
+    if (data) {
+        options.body = JSON.stringify(data);
+    }
+    try {
+        const response = await fetch(url, options);
+        return await response.json();
+    } catch (error) {
+        console.error('API Error:', error);
+        toast('Error de conexión con el servidor', 'error');
+        throw error;
+    }
+}
+
+// ═══════ SCORE ═══════
+function calcScore(){
+  if(!APP.user?.hasAccount)return 0;
+  const loans=APP.user.loans||[];
+  const tp=loans.reduce((s,l)=>s+(l.cuotasPagadas||0),0),tv=loans.reduce((s,l)=>s+(l.cuotasVencidas||0),0);
+  const sC=tp>0?Math.round(Math.min(40,40*(tp/(tp+tv+.5)))):15;
+  const meses=APP.user.createdAt?Math.min(12,Math.floor((Date.now()-new Date(APP.user.createdAt))/(30*24*3600*1000))):0;
+  const sM=Math.round((meses/12)*25);
+  const ac=ACC[APP.user.accountType];
+  const sS=Math.round(Math.min(20,20*Math.min(1,APP.user.balance/(ac.min*3))));
+  const dm=[...new Set(APP.transactions.filter(t=>t.type==='deposito').map(t=>t.date.slice(0,7)))].length;
+  const sD=Math.round(Math.min(15,(dm/3)*15));
+  return Math.min(100,sC+sM+sS+sD);
+}
+function scoreLabel(s){
+  if(s<30)return{l:'Bajo',cls:'sb-bajo',color:'var(--danger)'};
+  if(s<55)return{l:'Medio',cls:'sb-medio',color:'var(--warning)'};
+  if(s<75)return{l:'Bueno',cls:'sb-bueno',color:'var(--info)'};
+  return{l:'Excelente',cls:'sb-excelente',color:'var(--success)'};
+}
+function getLoanRate(tipo){const base=ACC[APP.user?.accountType||'basica'].lr[tipo];const s=calcScore();const d=s>=75?2:s>=55?1:0;return Math.max(5,base-d);}
+function updateSidebarScore(){
+  const el=document.getElementById('sidebarScore');if(!el)return;
+  if(!APP.user?.hasAccount){el.style.display='none';return;}
+  el.style.display='block';
+  const sc=calcScore(),sl=scoreLabel(sc);
+  document.getElementById('sidebarScoreFill').style.cssText=`width:${sc}%;background:${sl.color}`;
+  document.getElementById('sidebarScoreVal').textContent=`${sc}/100 — ${sl.l}`;
+}
+
+// ═══════ THEME ═══════
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  document.querySelector('#themeBtn i').className=document.body.classList.contains('light')?'fas fa-sun':'fas fa-moon';
+  localStorage.setItem('gl5_theme',document.body.classList.contains('light')?'light':'dark');
+}
+
+// ═══════ TOAST ═══════
+function toast(msg,type='info',dur=4500){
+  const ic={success:'fa-check-circle',error:'fa-times-circle',warning:'fa-exclamation-triangle',info:'fa-info-circle'};
+  const el=document.createElement('div');el.className=`toast ${type}`;
+  el.innerHTML=`<i class="fas ${ic[type]}"></i><span>${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(()=>{el.style.animation='toastIn .3s reverse';setTimeout(()=>el.remove(),300);},dur);
+}
+function showLoader(txt='Procesando...'){document.getElementById('loaderText').textContent=txt;document.getElementById('loader').classList.add('active');}
+function hideLoader(){document.getElementById('loader').classList.remove('active');}
+
+// ═══════ SIDEBAR ═══════
+function toggleSidebar(){
+  const s=document.getElementById('sidebar');
+  const ov=document.getElementById('sidebarOverlay');
+  s.classList.toggle('open');
+  ov.classList.toggle('show');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+// ═══════ NAVEGACIÓN — con protección de vistas privadas ═══════
+function goTo(v){
+  if(PRIV_VIEWS.includes(v)&&!APP.user){openModal('login');return;}
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v)?.classList.add('active');
+  document.querySelectorAll('[data-view]').forEach(a=>a.classList.toggle('active',a.dataset.view===v));
+  window.scrollTo(0,0);
+  if(v==='historial'){APP.txPage=1;renderHistorial();}
+  if(v==='perfil')renderPerfil();
+  if(v==='notificaciones')renderNotificaciones();
+  if(v==='inversiones')renderInversiones();
+  if(v==='prestamos')renderLoansPage();
+  if(v==='dashboard')checkRecurrentes();
+}
+
+// ═══════ MODALES — sin sobreescritura de openModal ═══════
+function openModal(id){
+  closeAllModals();
+  document.getElementById('modal'+cap(id))?.classList.add('active');
+  document.getElementById('overlay').classList.add('active');
+  if(id==='transferencia'&&APP.user){loadBeneficiarios();_updTransLimits();}
+  if(id==='withdraw'&&APP.user?.hasAccount)_updWithdrawLimits();
+  if(id==='nuevaInversion')updateInvSim();
+}
+function _updTransLimits(){
+  const used=getDailyUsed(),ac=ACC[APP.user?.accountType||'basica'];
+  const lt=document.getElementById('transLimitTxt'),ut=document.getElementById('transUsedTxt');
+  if(lt)lt.textContent=fmt(ac.limit);if(ut)ut.textContent=fmt(used);
+}
+function _updWithdrawLimits(){
+  const used=getDailyUsed(),ac=ACC[APP.user.accountType];
+  const lt=document.getElementById('withdrawLimitTxt'),ut=document.getElementById('withdrawUsedTxt');
+  if(lt)lt.textContent=fmt(ac.limit);if(ut)ut.textContent=fmt(used);
+}
+function closeModal(id){document.getElementById('modal'+cap(id))?.classList.remove('active');document.getElementById('overlay').classList.remove('active');}
+function closeAllModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active'));document.getElementById('overlay').classList.remove('active');}
+function switchModal(to){closeAllModals();openModal(to);}
+function tryClose(id){
+  const m=document.getElementById('modal'+cap(id));
+  if(m?.getAttribute('data-dirty')==='1'){if(!confirm('¿Cancelar la operación? Se perderán los datos ingresados.'))return;m.setAttribute('data-dirty','0');}
+  closeModal(id);
+}
+function checkOverlayClose(){
+  const a=document.querySelector('.modal.active');if(!a)return;
+  const id=a.id.replace('modal','').toLowerCase();
+  if(['deposito','withdraw','transferencia'].includes(id))tryClose(id);
+  else closeAllModals();
+}
+function switchTransTab(tab,btn){
+  APP.transTab=tab;
+  document.querySelectorAll('#modalTransferencia .tab-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  ['GL','Ext'].forEach(x=>{const el=document.getElementById('tab'+x);if(el){el.style.display=((tab==='gl'&&x==='GL')||(tab==='ext'&&x==='Ext'))?'block':'none';el.classList.toggle('on',((tab==='gl'&&x==='GL')||(tab==='ext'&&x==='Ext')))}});
+  APP.verifiedDest=null;document.getElementById('transVerifyResult').innerHTML='';
+}
+
+// ═══════ SESSION TIMEOUT — sin guardar sesión en cada evento ═══════
+let _sessionSaveDebounce=null;
+function resetTimer(){
+  clearTimeout(APP.sessionTimer);
+  if(!APP.user)return;
+  APP.sessionTimer=setTimeout(()=>{if(APP.user){doLogout();toast('Sesión cerrada por inactividad','warning');}},SESS_TO);
+  clearTimeout(_sessionSaveDebounce);
+  _sessionSaveDebounce=setTimeout(()=>{if(APP.user)SS(APP.user);},5000);
+}
+['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,resetTimer,{passive:true}));
+
+// ═══════ REFRESH HEADER ═══════
+function refreshHeader(){
+  if(!APP.user){
+    document.getElementById('pubNav').style.display='';
+    document.getElementById('navAuth').innerHTML='<button class="btn btn-ghost btn-sm" onclick="openModal(\'login\')" style="margin-right:6px">Ingresar</button><button class="btn btn-primary btn-sm" onclick="openAccountSelection()">Registrarse</button>';
+    document.getElementById('sidebar').style.display='none';
+    document.getElementById('mobileNav').style.display='none';
+    document.getElementById('mainContent').classList.add('full');
+    document.getElementById('hamburgerBtn').style.display='none';
+    return;
+  }
+  const u=APP.user;
+  const init=(u.nombre[0]+(u.apellido?u.apellido[0]:'')).toUpperCase();
+  const unread=APP.notifications.filter(n=>!n.read).length;
+  document.getElementById('pubNav').style.display='none';
+  document.getElementById('hamburgerBtn').style.display='';
+  document.getElementById('sidebar').style.display='flex';
+  document.getElementById('mobileNav').style.display='block';
+  document.getElementById('mainContent').classList.remove('full');
+  const badge=document.getElementById('sidebarBadge');
+  if(badge){badge.style.display=unread>0?'inline-flex':'none';badge.textContent=unread;}
+  const avatarHTML=u.avatarB64?`<img src="${u.avatarB64}" class="user-avatar" alt="${init}">`:`${init}`;
+  document.getElementById('navAuth').innerHTML=`
+    <div class="user-chip">
+      <div class="user-avatar-init" id="headerAvatar">${avatarHTML}</div>
+      <span class="user-name">${u.nombre}</span>
+    </div>
+    <div class="notif-btn" onclick="goTo('notificaciones')" style="cursor:pointer;position:relative">
+      <button class="btn btn-ghost btn-sm"><i class="fas fa-bell"></i></button>
+      ${unread>0?`<span class="notif-badge">${unread}</span>`:''}
+    </div>
+  `;
+  updateSidebarScore();
+}
+
+// ═══════ AUTH ═══════
+function setErr(f,e,m){document.getElementById(f)?.classList.add('error');if(document.getElementById(e))document.getElementById(e).textContent=m;}
+function clrAll(ids){ids.forEach(id=>{document.getElementById(id)?.classList.remove('error');const e=document.getElementById(id+'Err');if(e)e.textContent=''})};
+
+function doLogin() {
+    if (APP.loginLocked) { toast('Cuenta bloqueada 5 minutos', 'error'); return; }
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('loginPass').value;
+    clrAll(['loginEmail', 'loginPass']);
+    document.getElementById('loginLockErr').textContent = '';
+    let ok = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('loginEmail', 'loginEmailErr', 'Email inválido'); ok = false; }
+    if (!pass || pass.length < 6) { setErr('loginPass', 'loginPassErr', 'Mínimo 6 caracteres'); ok = false; }
+    if (!ok) return;
+    showLoader('Verificando...');
+    apiCall('/login', 'POST', { email, password: pass })
+        .then(data => {
+            hideLoader();
+            if (data.success) {
+                APP.loginAttempts = 0;
+                const serverUser = data.usuario;
+                const user = {
+                    id: serverUser.id,
+                    nombre: serverUser.nombre,
+                    apellido: serverUser.apellido,
+                    email: serverUser.email,
+                    cedula: serverUser.cedula,
+                    telefono: serverUser.telefono,
+                    fechaNacimiento: serverUser.fecha_nacimiento,
+                    direccion: serverUser.direccion,
+                    ciudad: serverUser.ciudad,
+                    ocupacion: serverUser.ocupacion,
+                    empresa: serverUser.empresa,
+                    ingresos: serverUser.ingresos_mensuales,
+                    hasAccount: !!serverUser.cuenta_id,
+                    accountType: serverUser.tipo_cuenta || null,
+                    accountNumber: serverUser.numero_cuenta || null,
+                    balance: serverUser.saldo || 0,
+                    refCode: serverUser.codigo_referido,
+                    createdAt: serverUser.fecha_registro,
+                    passHash: hashPass(pass),
+                    loans: [],
+                    kyc: { estado: 'pendiente' }
+                };
+                APP.user = user;
+                SS(user);
+                apiCall(`/notificaciones?usuario_id=${user.id}`, 'GET')
+                    .then(notifData => {
+                        APP.notifications = notifData.notificaciones.map(n => ({
+                            id: n.id,
+                            title: n.titulo,
+                            msg: n.mensaje,
+                            read: n.leida,
+                            date: n.fecha,
+                            link: null
+                        }));
+                        refreshHeader();
+                    })
+                    .catch(() => { });
+                if (serverUser.cuenta_id) {
+                    apiCall(`/transacciones?cuenta_id=${serverUser.cuenta_id}&limite=50`, 'GET')
+                        .then(txData => {
+                            APP.transactions = txData.map(t => ({
+                                type: t.tipo,
+                                amount: t.monto,
+                                description: t.descripcion,
+                                ref: t.referencia,
+                                date: t.fecha
+                            }));
+                        })
+                        .catch(() => { });
+                }
+                closeAllModals();
+                goTo('dashboard');
+                toast(`¡Bienvenido, ${user.nombre}!`, 'success');
+            } else {
+                APP.loginAttempts++;
+                const r = MAX_ATT - APP.loginAttempts;
+                if (APP.loginAttempts >= MAX_ATT) {
+                    APP.loginLocked = true;
+                    document.getElementById('loginLockErr').textContent = 'Demasiados intentos. Bloqueado 5 minutos.';
+                    setTimeout(() => { APP.loginLocked = false; APP.loginAttempts = 0; document.getElementById('loginLockErr').textContent = ''; }, 5 * 60 * 1000);
+                } else {
+                    setErr('loginPass', 'loginPassErr', `Contraseña incorrecta. ${r} intento${r !== 1 ? 's' : ''} restante${r !== 1 ? 's' : ''}.`);
+                }
+            }
+        })
+        .catch(() => {
+            hideLoader();
+            toast('Error de conexión con el servidor', 'error');
+        });
+}
+
+function doRegister() {
+    const data = {
+        nombre: document.getElementById('regNombre').value.trim(),
+        apellido: document.getElementById('regApellido').value.trim(),
+        cedula: document.getElementById('regCedula').value.trim(),
+        email: document.getElementById('regEmail').value.trim().toLowerCase(),
+        telefono: document.getElementById('regTel').value.trim(),
+        fecha_nacimiento: document.getElementById('regFechaNac').value,
+        direccion: document.getElementById('regDir').value.trim(),
+        ciudad: document.getElementById('regCiudad').value.trim(),
+        ocupacion: document.getElementById('regOcupacion').value.trim(),
+        empresa: document.getElementById('regEmpresa').value.trim(),
+        ingresos: parseFloat(document.getElementById('regIngresos').value),
+        password: document.getElementById('regPass').value,
+        codigo_referido: document.getElementById('regRefCode').value.trim().toUpperCase()
+    };
+    document.querySelectorAll('#modalRegister .field-error').forEach(e => e.textContent = '');
+    document.querySelectorAll('#modalRegister .form-control').forEach(e => e.classList.remove('error'));
+    let ok = true;
+    if (!data.nombre || data.nombre.length < 2) { setErr('regNombre', 'regNombreErr', 'Requerido'); ok = false; }
+    if (!data.apellido || data.apellido.length < 2) { setErr('regApellido', 'regApellidoErr', 'Requerido'); ok = false; }
+    if (!data.cedula || !/^\d{3}-\d{7}-\d$/.test(data.cedula)) { setErr('regCedula', 'regCedulaErr', 'Formato: 001-0000000-0'); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { setErr('regEmail', 'regEmailErr', 'Email inválido'); ok = false; }
+    if (!data.telefono || data.telefono.replace(/\D/g, '').length < 10) { setErr('regTel', 'regTelErr', 'Teléfono inválido'); ok = false; }
+    if (!data.fecha_nacimiento) { setErr('regFechaNac', 'regFechaNacErr', 'Requerido'); ok = false; }
+    if (!data.ocupacion) { setErr('regOcupacion', 'regOcupacionErr', 'Requerido'); ok = false; }
+    if (!data.empresa) { setErr('regEmpresa', 'regEmpresaErr', 'Requerido'); ok = false; }
+    if (!data.ingresos || data.ingresos < 3000) { setErr('regIngresos', 'regIngresosErr', 'Mínimo RD$3,000'); ok = false; }
+    if (!data.password || data.password.length < 6) { setErr('regPass', 'regPassErr', 'Mínimo 6 caracteres'); ok = false; }
+    const passConfirm = document.getElementById('regPassConfirm').value;
+    if (data.password !== passConfirm) { setErr('regPassConfirm', 'regPassConfirmErr', 'No coinciden'); ok = false; }
+    if (!ok) return;
+    showLoader('Creando cuenta...');
+    apiCall('/register', 'POST', data)
+        .then(res => {
+            hideLoader();
+            if (res.success) {
+                closeAllModals();
+                doLoginWithCredentials(data.email, data.password);
+                toast('Registro exitoso', 'success');
+            } else {
+                toast(res.mensaje || 'Error en el registro', 'error');
+            }
+        })
+        .catch(() => {
+            hideLoader();
+            toast('Error de conexión', 'error');
+        });
+}
+
+function doLoginWithCredentials(email, password) {
+    showLoader('Iniciando sesión...');
+    apiCall('/login', 'POST', { email, password })
+        .then(data => {
+            hideLoader();
+            if (data.success) {
+                const serverUser = data.usuario;
+                const user = {
+                    id: serverUser.id,
+                    nombre: serverUser.nombre,
+                    apellido: serverUser.apellido,
+                    email: serverUser.email,
+                    cedula: serverUser.cedula,
+                    telefono: serverUser.telefono,
+                    fechaNacimiento: serverUser.fecha_nacimiento,
+                    direccion: serverUser.direccion,
+                    ciudad: serverUser.ciudad,
+                    ocupacion: serverUser.ocupacion,
+                    empresa: serverUser.empresa,
+                    ingresos: serverUser.ingresos_mensuales,
+                    hasAccount: !!serverUser.cuenta_id,
+                    accountType: serverUser.tipo_cuenta || null,
+                    accountNumber: serverUser.numero_cuenta || null,
+                    balance: serverUser.saldo || 0,
+                    refCode: serverUser.codigo_referido,
+                    createdAt: serverUser.fecha_registro,
+                    passHash: hashPass(password),
+                    loans: [],
+                    kyc: { estado: 'pendiente' }
+                };
+                APP.user = user;
+                SS(user);
+                refreshHeader();
+                closeAllModals();
+                goTo('dashboard');
+                toast(`¡Bienvenido, ${user.nombre}!`, 'success');
+            } else {
+                toast('Error al iniciar sesión', 'error');
+            }
+        })
+        .catch(() => {
+            hideLoader();
+            toast('Error de conexión', 'error');
+        });
+}
+
+function doRecovery() {
+    const email = document.getElementById('recEmail').value.trim().toLowerCase();
+    const cedula = document.getElementById('recCedula').value.trim();
+    const fecha = document.getElementById('recFecha').value;
+    const pass = document.getElementById('recPass').value;
+    const passConf = document.getElementById('recPassConf').value;
+    clrAll(['recEmail', 'recCedula', 'recFecha', 'recPass', 'recPassConf']);
+    let ok = true;
+    if (!email) { setErr('recEmail', 'recEmailErr', 'Requerido'); ok = false; }
+    if (!cedula) { setErr('recCedula', 'recCedulaErr', 'Requerida'); ok = false; }
+    if (!fecha) { setErr('recFecha', 'recFechaErr', 'Requerida'); ok = false; }
+    if (!pass || pass.length < 6) { setErr('recPass', 'recPassErr', 'Mínimo 6 caracteres'); ok = false; }
+    if (pass !== passConf) { setErr('recPassConf', 'recPassConfErr', 'No coinciden'); ok = false; }
+    if (!ok) return;
+    showLoader('Verificando...');
+    setTimeout(() => {
+        hideLoader();
+        toast('Funcionalidad de recuperación en desarrollo', 'info');
+    }, 800);
+}
+
+function doLogout() {
+    clearTimeout(APP.sessionTimer); clearTimeout(_sessionSaveDebounce);
+    APP.user = null; APP.transactions = []; APP.notifications = []; APP.beneficiarios = []; APP.inversiones = []; APP.recurrentes = [];
+    CS(); refreshHeader(); goTo('home'); toast('Sesión cerrada', 'info');
+}
+
+// ═══════ CUENTAS ═══════
+let tempAcc = null;
+function selAccType(t) {
+    tempAcc = t;
+    ['BasicaM', 'PremiumM', 'EmpresarialM'].forEach(n => { const el = document.getElementById('opt' + n); if (el) Object.assign(el.style, { borderColor: 'var(--border)', background: 'var(--bg3)' }); });
+    const el = document.getElementById('opt' + cap(t) + 'M');
+    if (el) Object.assign(el.style, { borderColor: 'var(--red)', background: 'rgba(255,77,77,.07)' });
+    document.getElementById('rncField').style.display = t === 'empresarial' ? 'block' : 'none';
+}
+function openAccountSelection() { if (!APP.user) { openModal('register'); return; } openModal('account'); }
+function confirmAccount() {
+    if (!tempAcc) { toast('Seleccioná un tipo de cuenta', 'warning'); return; }
+    if (tempAcc === 'empresarial') {
+        const rnc = document.getElementById('rncInput').value.trim();
+        if (!rnc || rnc.length < 6) { document.getElementById('rncErr').textContent = 'RNC obligatorio'; return; }
+        APP.user.rnc = rnc;
+    }
+    const ac = ACC[tempAcc];
+    APP.user.accountType = tempAcc; APP.user.accountNumber = genAccNum();
+    APP.user.balance = ac.min; APP.user.hasAccount = true; APP.user.loans = [];
+    APP.user.lastInterestMonth = new Date().toISOString().slice(0, 7);
+    APP.user.lastMembershipMonth = new Date().toISOString().slice(0, 7);
+    APP.user.onboardingDone = { deposito: false, transferencia: false, prestamo: false };
+    const users = GU(); users[APP.user.email] = APP.user; SU(users);
+    APP.transactions = [newTx('apertura', ac.min, `Apertura cuenta ${ac.name}`, null)];
+    STX(APP.user.email, APP.transactions);
+    addNotif(`¡Cuenta ${ac.name} abierta!`, `Tu cuenta ${APP.user.accountNumber} está activa.`, 'dashboard');
+    closeAllModals(); updateDashboard(); goTo('dashboard');
+    if (!APP.user.kyc?.estado || APP.user.kyc.estado === 'pendiente') {
+        setTimeout(() => openModal('kyc'), 600);
+    }
+    toast(`¡Cuenta ${ac.name} abierta!`, 'success');
+}
+
+// ═══════ KYC ═══════
+async function compressImage(file, maxKB = 400) {
+    return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let w = img.width, h = img.height;
+                const MAX_W = 1200, MAX_H = 900;
+                if (w > MAX_W) { h = Math.round(h * MAX_W / w); w = MAX_W; }
+                if (h > MAX_H) { w = Math.round(w * MAX_H / h); h = MAX_H; }
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                let q = 0.85; let b64 = canvas.toDataURL('image/jpeg', q);
+                while (b64.length > maxKB * 1024 * 1.33 && q > 0.3) { q -= 0.1; b64 = canvas.toDataURL('image/jpeg', q); }
+                resolve({ b64, w: img.naturalWidth, h: img.naturalHeight, size: Math.round(b64.length * 0.75 / 1024) });
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function handleKycPhoto(input, tipo) {
+    const file = input.files[0]; if (!file) return;
+    const errId = { frente: 'kycFrenteErr', reverso: 'kycReversoErr', selfie: 'kycSelfieErr' }[tipo];
+    const prevId = { frente: 'prevFrente', reverso: 'prevReverso', selfie: 'prevSelfie' }[tipo];
+    document.getElementById(errId).textContent = '';
+    if (!file.type.startsWith('image/')) { document.getElementById(errId).textContent = 'El archivo debe ser una imagen (JPG o PNG).'; return; }
+    if (file.size < 50 * 1024) { document.getElementById(errId).textContent = 'La imagen es muy pequeña o baja calidad. Mínimo 50KB.'; return; }
+    if (file.size > 5 * 1024 * 1024) { document.getElementById(errId).textContent = 'La imagen supera los 5MB. Reducí el tamaño.'; return; }
+    showLoader('Procesando imagen...');
+    try {
+        const { b64, w, h, size } = await compressImage(file);
+        hideLoader();
+        const minW = tipo === 'selfie' ? 300 : 400, minH = tipo === 'selfie' ? 300 : 300;
+        if (w < minW || h < minH) { document.getElementById(errId).textContent = `Imagen muy pequeña. Mínimo ${minW}×${minH}px.`; return; }
+        APP.kyc[tipo] = b64;
+        const prev = document.getElementById(prevId);
+        prev.src = b64; prev.classList.add('show');
+        const stepEl = document.getElementById({ frente: 'kycStep1', reverso: 'kycStep2', selfie: 'kycStep3' }[tipo]);
+        if (stepEl) stepEl.classList.add('done');
+        toast(`Foto de ${tipo} lista (${size}KB)`, 'success');
+    } catch (err) {
+        hideLoader(); document.getElementById(errId).textContent = 'Error procesando la imagen. Intentá de nuevo.';
+    }
+}
+
+function enviarKyc() {
+    const missing = [];
+    if (!APP.kyc.frente) missing.push('frente de cédula');
+    if (!APP.kyc.reverso) missing.push('reverso de cédula');
+    if (!APP.kyc.selfie) missing.push('selfie');
+    if (missing.length) { toast(`Falta subir: ${missing.join(', ')}`, 'warning'); return; }
+    showLoader('Enviando documentos...');
+    setTimeout(() => {
+        hideLoader();
+        APP.user.kyc = { estado: 'en_revision', frente: APP.kyc.frente, reverso: APP.kyc.reverso, selfie: APP.kyc.selfie, submittedAt: new Date().toISOString() };
+        setTimeout(() => {
+            APP.user.kyc.estado = 'aprobado'; APP.user.kyc.approvedAt = new Date().toISOString();
+            persistUser(); addNotif('Identidad verificada ✓', 'Tu cuenta está completamente activa.', 'perfil');
+            refreshHeader(); updateDashboard();
+        }, 3000);
+        persistUser(); APP.kyc = { frente: null, reverso: null, selfie: null };
+        closeAllModals(); updateDashboard();
+        toast('Documentos enviados. Verificando en unos segundos...', 'info');
+    }, 1000);
+}
+
+async function handleAvatarUpload(input) {
+    const file = input.files[0]; if (!file) return;
+    if (!file.type.startsWith('image/')) { toast('Solo se aceptan imágenes', 'error'); return; }
+    if (file.size > 5 * 1024 * 1024) { toast('La imagen supera los 5MB', 'error'); return; }
+    showLoader('Procesando foto de perfil...');
+    try {
+        const { b64 } = await compressImage(file, 150);
+        hideLoader();
+        APP.user.avatarB64 = b64; persistUser(); refreshHeader(); renderPerfil();
+        toast('Foto de perfil actualizada', 'success');
+    } catch { hideLoader(); toast('Error procesando la imagen', 'error'); }
+}
+
+// ═══════ FINANCIEROS MENSUALES ═══════
+function _applyMonthlyInterestSilent() {
+    if (!APP.user?.hasAccount) return;
+    const cm = new Date().toISOString().slice(0, 7);
+    if (APP.user.lastInterestMonth === cm) return;
+    const ac = ACC[APP.user.accountType];
+    const interes = Math.round(APP.user.balance * (ac.interest / 12 / 100));
+    if (interes < 1) { APP.user.lastInterestMonth = cm; return; }
+    APP.user.balance += interes; APP.user.lastInterestMonth = cm;
+    APP.transactions.unshift(newTx('interes', interes, `Interés mensual ${ac.interest}% anual`, { mes: cm }));
+    STX(APP.user.email, APP.transactions); persistUser();
+    _addNotifSilent('Interés acreditado', `Ganaste ${fmt(interes)} de interés.`, 'dashboard');
+}
+function _applyMonthlyMembershipSilent() {
+    if (!APP.user?.hasAccount) return;
+    const ac = ACC[APP.user.accountType]; if (!ac.fee) return;
+    const cm = new Date().toISOString().slice(0, 7);
+    if (APP.user.lastMembershipMonth === cm) return;
+    if (APP.user.balance < ac.fee) { APP.user.lastMembershipMonth = cm; persistUser(); _addNotifSilent('Membresía no cobrada', `Saldo insuficiente para membresía ${ac.name}.`, 'perfil'); return; }
+    APP.user.balance -= ac.fee; APP.user.lastMembershipMonth = cm;
+    APP.transactions.unshift(newTx('membresia', ac.fee, `Membresía ${ac.name} — ${cm}`, { mes: cm }));
+    STX(APP.user.email, APP.transactions); persistUser();
+    _addNotifSilent('Membresía cobrada', `Se debitaron ${fmt(ac.fee)} de membresía ${ac.name}.`, 'perfil');
+}
+function _checkInversionesVencidasSilent() {
+    if (!APP.inversiones.length) return;
+    const hoy = new Date(); let changed = false;
+    APP.inversiones.filter(inv => inv.estado === 'activa' && new Date(inv.vence) <= hoy).forEach(inv => {
+        inv.estado = 'vencida'; const total = inv.monto + inv.ganancia;
+        APP.user.balance += total;
+        APP.transactions.unshift(newTx('inversion_venc', total, `Vencimiento inversión #${inv.id}`, { invId: inv.id }));
+        _addNotifSilent('Inversión vencida', `Tu inversión #${inv.id} acreditó ${fmt(total)}.`, 'inversiones');
+        changed = true;
+    });
+    if (changed) { SINV(APP.user.email, APP.inversiones); STX(APP.user.email, APP.transactions); persistUser(); }
+}
+function _addNotifSilent(title, msg, link) {
+    APP.notifications.unshift({ id: Date.now(), title, msg, link: link || null, read: false, date: new Date().toISOString() });
+    SN(APP.user.email, APP.notifications);
+    const unread = APP.notifications.filter(n => !n.read).length;
+    const badge = document.getElementById('sidebarBadge');
+    if (badge) { badge.style.display = unread > 0 ? 'inline-flex' : 'none'; badge.textContent = unread; }
+    const navBadge = document.querySelector('#navAuth .notif-badge');
+    if (navBadge) navBadge.textContent = unread;
+}
+function addNotif(title, msg, link) { _addNotifSilent(title, msg, link); }
+
+// ═══════ PERSIST ═══════
+function newTx(type, amount, description, extra) { return { type, amount, description, extra: extra || null, ref: genRef(), date: new Date().toISOString() }; }
+function persistTx(tx) { APP.transactions.unshift(tx); STX(APP.user.email, APP.transactions); }
+function persistUser() { const u = GU(); u[APP.user.email] = APP.user; SU(u); SS(APP.user); }
+
+// ═══════ NOTIFICACIONES ═══════
+function marcarTodoLeido() {
+    if (!APP.user) return;
+    showLoader();
+    apiCall('/marcar_notificacion', 'POST', { notificacion_id: 'todas', usuario_id: APP.user.id })
+        .then(data => {
+            hideLoader();
+            if (data.success) {
+                APP.notifications.forEach(n => n.read = true);
+                SN(APP.user.email, APP.notifications);
+                renderNotificaciones();
+                _updateBadge();
+                toast('Todas las notificaciones marcadas como leídas', 'success');
+            }
+        })
+        .catch(() => {
+            hideLoader();
+            toast('Error al marcar notificaciones', 'error');
+        });
+}
+function _updateBadge() {
+    const u = APP.notifications.filter(n => !n.read).length;
+    const b = document.getElementById('sidebarBadge');
+    if (b) { b.style.display = u > 0 ? 'inline-flex' : 'none'; b.textContent = u; }
+    const nb = document.querySelector('#navAuth .notif-badge'); if (nb) nb.textContent = u;
+}
+function renderNotificaciones() {
+    const list = document.getElementById('notifList'); if (!APP.user) { list.innerHTML = ''; return; }
+    if (!APP.notifications.length) { list.innerHTML = '<div class="tx-item" style="justify-content:center;color:var(--gray3);padding:28px">No hay notificaciones</div>'; return; }
+    list.innerHTML = APP.notifications.map(n => `
+    <div class="tx-item ${n.read ? '' : 'unread'}" style="background:${n.read ? '' : 'rgba(255,77,77,.03)'}" onclick="clickNotif(${n.id})">
+      <div class="tx-icon" style="background:var(--red-glow)"><i class="fas fa-bell" style="color:var(--red);font-size:13px"></i></div>
+      <div class="tx-info"><h4>${n.title}</h4><p>${n.msg} · ${fmtDT(n.date)}</p></div>
+      ${!n.read ? '<div style="width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0"></div>' : ''}
+    </div>`).join('');
+}
+function clickNotif(id) {
+    const n = APP.notifications.find(x => x.id === id); if (!n) return;
+    n.read = true; SN(APP.user.email, APP.notifications); _updateBadge();
+    if (n.link) goTo(n.link); renderNotificaciones();
+}
+
+// ═══════ UPGRADE ═══════
+function checkUpgradeBanner() {
+    const b = document.getElementById('upgradeBanner');
+    if (!APP.user?.hasAccount || APP.user.accountType !== 'basica') { b.style.display = 'none'; return; }
+    const sc = calcScore(), m = APP.user.createdAt ? Math.floor((Date.now() - new Date(APP.user.createdAt)) / (30 * 24 * 3600 * 1000)) : 0;
+    if (sc >= 60 && m >= 3) {
+        b.style.display = 'flex';
+        document.getElementById('upgradeTxt').textContent = `Tu score (${sc}/100) califica para Premium`;
+        document.getElementById('upgradeDetail').textContent = '3+ meses de historial · Límite RD$25,000/día';
+    } else b.style.display = 'none';
+}
+function doUpgrade() {
+    const sc = calcScore();
+    if (sc < 60) { toast('Score insuficiente', 'warning'); return; }
+    if (APP.user.balance < 5000) { toast('Necesitás al menos RD$5,000', 'warning'); return; }
+    showLoader('Actualizando plan...');
+    setTimeout(() => { hideLoader(); APP.user.accountType = 'premium'; persistUser(); document.getElementById('upgradeBanner').style.display = 'none'; addNotif('¡Ahora sos Premium!', 'Tu cuenta fue actualizada.', 'perfil'); updateDashboard(); toast('¡Premium activado!', 'success'); }, 800);
+}
+
+// ═══════ DASHBOARD ═══════
+function toggleBalance() {
+    APP.balanceHidden = !APP.balanceHidden;
+    document.getElementById('accountBalance').classList.toggle('blurred', APP.balanceHidden);
+    const btn = document.getElementById('eyeBtn');
+    if (btn) btn.innerHTML = APP.balanceHidden ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+}
+function updateDashboard() {
+    if (!APP.user) return;
+    const wc = document.getElementById('welcomeCard'), nm = document.getElementById('noAccountMsg'), dm = document.getElementById('dashMain');
+    document.getElementById('dashGreeting').textContent = `Hola, ${APP.user.nombre} 👋`;
+    if (!APP.user.hasAccount) {
+        wc.style.display = 'none'; nm.style.display = 'block'; dm.style.display = 'none';
+        document.getElementById('dashSub')?.textContent && (document.getElementById('dashSub').textContent = 'Abrí tu cuenta para empezar');
+        return;
+    }
+    wc.style.display = 'block'; nm.style.display = 'none'; dm.style.display = 'block';
+    document.getElementById('dashSub').textContent = `Cuenta ${ACC[APP.user.accountType].name} · ${APP.user.accountNumber}`;
+    document.getElementById('accountBalance').textContent = fmt(APP.user.balance);
+    const ac = ACC[APP.user.accountType];
+    document.getElementById('accountInfo').textContent = `${ac.name} •••• ${APP.user.accountNumber.slice(-4)} · Límite ${fmt(ac.limit)}/día`;
+    const sc = calcScore(), sl = scoreLabel(sc);
+    document.getElementById('scoreDisplay').innerHTML = `<span class="score-badge ${sl.cls}" style="margin-left:8px">${sl.l} ${sc}/100</span>`;
+    _renderKycBanner();
+    const loans = APP.user.loans || []; const actLoans = loans.filter(l => l.estado === 'activo');
+    const deuda = actLoans.reduce((s, l) => s + l.saldoRestante, 0);
+    document.getElementById('statCards').innerHTML = `
+    <div class="stat-card"><div class="stat-card-label">Saldo</div><div class="stat-card-value g">${fmt(APP.user.balance)}</div><div class="stat-card-sub">Cuenta ${ac.name}</div></div>
+    <div class="stat-card"><div class="stat-card-label">Préstamos activos</div><div class="stat-card-value">${actLoans.length}</div><div class="stat-card-sub">Deuda: ${fmt(deuda)}</div></div>
+    <div class="stat-card"><div class="stat-card-label">Score crediticio</div><div class="stat-card-value y">${sc}/100</div><div class="stat-card-sub">${sl.l}</div></div>
+  `;
+    _renderResumenMensual();
+    const rc = document.getElementById('referralCard'), rd = document.getElementById('refCodeDisplay');
+    if (rc && rd) { rc.style.display = 'block'; rd.textContent = APP.user.refCode || '—'; }
+    renderTxList(APP.transactions.slice(0, 6), 'dashTxList');
+    _renderDashLoans();
+    renderOnboarding(); checkUpgradeBanner(); checkOverdueLoans(); updateSidebarScore();
+}
+function _renderKycBanner() {
+    const b = document.getElementById('kycBanner'); if (!b) return;
+    const kyc = APP.user.kyc || {};
+    if (kyc.estado === 'aprobado') { b.style.display = 'none'; return; }
+    b.style.display = 'block';
+    if (!kyc.estado || kyc.estado === 'pendiente') {
+        b.innerHTML = `<div class="kyc-status-banner kyc-pendiente"><i class="fas fa-id-card"></i> <strong>Verificá tu identidad</strong> para activar todas las funciones. <button class="btn btn-warning btn-sm" style="margin-left:auto" onclick="openModal('kyc')">Verificar ahora</button></div>`;
+    } else if (kyc.estado === 'en_revision') {
+        b.innerHTML = `<div class="kyc-status-banner kyc-pendiente"><i class="fas fa-clock"></i> Tu verificación está siendo revisada. En breve estará lista.</div>`;
+    } else if (kyc.estado === 'rechazado') {
+        b.innerHTML = `<div class="kyc-status-banner kyc-rechazado"><i class="fas fa-times-circle"></i> Verificación rechazada. <button class="btn btn-danger btn-sm" style="margin-left:8px" onclick="openModal('kyc')">Reintentar</button></div>`;
+    }
+}
+function _renderResumenMensual() {
+    const mes = new Date().toISOString().slice(0, 7);
+    const txsMes = APP.transactions.filter(t => t.date.startsWith(mes));
+    const rm = document.getElementById('resumenMensual');
+    if (!txsMes.length) { rm.style.display = 'none'; return; }
+    rm.style.display = 'block';
+    document.getElementById('resumenMesLabel').textContent = new Date().toLocaleDateString('es-DO', { month: 'long', year: 'numeric' });
+    const entro = txsMes.filter(t => ['deposito', 'interes', 'referido'].includes(t.type)).reduce((s, t) => s + t.amount, 0);
+    const salio = txsMes.filter(t => ['retiro', 'transferencia', 'membresia'].includes(t.type)).reduce((s, t) => s + t.amount, 0);
+    const pagos = txsMes.filter(t => t.type === 'pago').reduce((s, t) => s + t.amount, 0);
+    const ahorro = entro - salio - pagos;
+    document.getElementById('resumenGrid').innerHTML = `
+    <div class="res-item"><div class="res-label">Ingresó</div><div class="res-val" style="color:var(--success)">${fmt(entro)}</div></div>
+    <div class="res-item"><div class="res-label">Salió</div><div class="res-val" style="color:var(--danger)">${fmt(salio)}</div></div>
+    <div class="res-item"><div class="res-label">Cuotas</div><div class="res-val" style="color:var(--warning)">${fmt(pagos)}</div></div>
+    <div class="res-item"><div class="res-label">Neto</div><div class="res-val" style="color:${ahorro >= 0 ? 'var(--success)' : 'var(--danger)'}">${fmt(ahorro)}</div></div>
+  `;
+}
+function _renderDashLoans() {
+    const el = document.getElementById('dashLoansPreview'); if (!el) return;
+    const activos = (APP.user.loans || []).filter(l => l.estado === 'activo');
+    if (!activos.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<div class="sec-header" style="margin-top:14px"><h3>Préstamos activos</h3><button class="btn btn-ghost btn-sm" onclick="goTo('prestamos')">Ver todos</button></div>` +
+        activos.slice(0, 2).map(l => `<div class="loan-card" style="margin-bottom:8px">
+      <div class="loan-card-header"><div class="loan-icon"><i class="fas fa-file-invoice"></i></div><div class="loan-info"><h4>#${l.id} — ${l.tipo}</h4><p>${fmt(l.monto)}</p></div></div>
+      <div class="loan-grid"><div class="ldi"><div class="ldi-label">Cuota</div><div class="ldi-val" style="color:var(--warning)">${fmt(l.cuota)}</div></div><div class="ldi"><div class="ldi-label">Saldo restante</div><div class="ldi-val">${fmt(l.saldoRestante)}</div></div></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${Math.round((l.cuotasPagadas || 0) / l.plazo * 100)}%"></div></div>
+    </div>`).join('');
+}
+function renderOnboarding() {
+    const el = document.getElementById('onboardingCard'), steps = document.getElementById('onbSteps');
+    if (!APP.user?.onboardingDone) { el.style.display = 'none'; return; }
+    const od = APP.user.onboardingDone;
+    if (Object.values(od).every(Boolean)) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    const defs = [{ k: 'deposito', l: 'Hacé tu primer depósito', a: "openModal('deposito')" }, { k: 'transferencia', l: 'Enviá una transferencia', a: "openModal('transferencia')" }, { k: 'prestamo', l: 'Solicitá un préstamo', a: 'openLoanModal()' }];
+    steps.innerHTML = defs.map(d => `<div class="onb-step ${od[d.k] ? 'done' : ''}" onclick="${od[d.k] ? '' : d.a}"><i class="fas ${od[d.k] ? 'fa-check-circle' : 'fa-circle'}" style="font-size:14px"></i> ${d.l}</div>`).join('');
+}
+
+// ═══════ HISTORIAL ═══════
+function setFilter(btn, f) { APP.filter = f; APP.txPage = 1; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on')); btn.classList.add('on'); renderHistorial(); }
+function renderHistorial() {
+    if (!APP.user) return;
+    let txs = [...APP.transactions];
+    if (APP.filter !== 'todos') txs = txs.filter(t => t.type === APP.filter);
+    const mes = document.getElementById('filtroMes')?.value;
+    if (mes) { const [y, m] = mes.split('-'); txs = txs.filter(t => { const d = new Date(t.date); return d.getFullYear() == y && (d.getMonth() + 1) == m; }); }
+    const busca = document.getElementById('filtroBusca')?.value.toLowerCase();
+    if (busca) txs = txs.filter(t => t.description.toLowerCase().includes(busca) || t.ref.toLowerCase().includes(busca));
+    const el = document.getElementById('historialList'), empty = document.getElementById('historialEmpty'), lb = document.getElementById('loadMoreBtn');
+    if (!txs.length) { el.innerHTML = ''; empty.style.display = 'block'; lb.style.display = 'none'; return; }
+    empty.style.display = 'none';
+    const page = txs.slice(0, APP.txPage * TX_PAGE);
+    renderTxList(page, 'historialList');
+    lb.style.display = page.length < txs.length ? 'block' : 'none';
+}
+function loadMoreTx() { APP.txPage++; renderHistorial(); }
+const TX_ICONS = { retiro: 'fa-minus-circle', deposito: 'fa-plus-circle', transferencia: 'fa-exchange-alt', prestamo: 'fa-hand-holding-usd', apertura: 'fa-star', pago: 'fa-check-circle', interes: 'fa-percentage', comision: 'fa-coins', membresia: 'fa-crown', inversion: 'fa-piggy-bank', inversion_venc: 'fa-piggy-bank', referido: 'fa-gift' };
+function renderTxList(txs, containerId) {
+    const el = document.getElementById(containerId); if (!el) return;
+    if (!txs.length) { el.innerHTML = '<div class="tx-item" style="justify-content:center;color:var(--gray3);padding:20px">No hay movimientos</div>'; return; }
+    const isNeg = t => ['retiro', 'transferencia', 'pago', 'comision', 'membresia', 'inversion'].includes(t.type);
+    el.innerHTML = txs.map(t => `<div class="tx-item">
+    <div class="tx-icon ti-${t.type}"><i class="fas ${TX_ICONS[t.type] || 'fa-circle'}" style="font-size:13px"></i></div>
+    <div class="tx-info"><h4>${t.description}</h4><p>${fmtDT(t.date)}${t.extra?.banco ? ' · ' + t.extra.banco : ''}</p></div>
+    <div class="tx-right"><div class="tx-amount ${isNeg(t) ? 'neg' : 'pos'}">${isNeg(t) ? '-' : '+'}${fmt(Math.abs(t.amount))}</div><div class="tx-ref">${t.ref}</div></div>
+  </div>`).join('');
+}
+function exportCSV() {
+    if (!APP.user) { toast('Ingresá para exportar', 'warning'); return; }
+    const isN = t => ['retiro', 'transferencia', 'pago', 'comision', 'membresia', 'inversion'].includes(t.type);
+    const rows = [['Fecha', 'Tipo', 'Descripción', 'Referencia', 'Monto'], ...APP.transactions.map(t => [fmtDT(t.date), t.type, t.description, t.ref, (isN(t) ? '-' : '+') + Math.round(Math.abs(t.amount))])];
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = `gustloans_${APP.user.email}_${today()}.csv`; a.click();
+    toast('Exportado correctamente', 'success');
+}
+function exportPDF() {
+    if (!APP.user) { toast('Ingresá para exportar', 'warning'); return; }
+    const ac = ACC[APP.user.accountType]; const sc = calcScore(); const isN = t => ['retiro', 'transferencia', 'pago', 'comision', 'membresia', 'inversion'].includes(t.type);
+    const rows = APP.transactions.map(t => `职<td>${fmtDT(t.date)}</td><td>${t.type}</td><td>${t.description}</td><td>${t.ref}</td><td style="text-align:right;color:${isN(t) ? '#f44336' : '#4caf50'};font-weight:600">${isN(t) ? '-' : '+'}${fmt(Math.abs(t.amount))}</td>`).join('');
+    const w = window.open('', '_blank');
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Estado de cuenta GustLoans</title><style>body{font-family:Arial,sans-serif;margin:32px;color:#222}h1{color:#ff4d4d}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f0f0f0;padding:9px;text-align:left;border-bottom:2px solid #ddd}td{padding:7px 9px;border-bottom:1px solid #eee}</style></head><body><h1>GustLoans — Estado de cuenta</h1><p><strong>Titular:</strong> ${APP.user.nombre} ${APP.user.apellido} &nbsp;|&nbsp; <strong>Cédula:</strong> ${APP.user.cedula} &nbsp;|&nbsp; <strong>Cuenta:</strong> ${APP.user.accountNumber} (${ac.name})</p><p><strong>Saldo:</strong> ${fmt(APP.user.balance)} &nbsp;|&nbsp; <strong>Score:</strong> ${sc}/100 &nbsp;|&nbsp; <strong>Generado:</strong> ${fmtDT(new Date().toISOString())}</p><hr><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Referencia</th><th style="text-align:right">Monto</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+    w.document.close(); w.print();
+}
+
+// ═══════ DEPÓSITO ═══════
+function processDeposito() {
+    if (!rateOk() || APP.processing) return;
+    const monto = parseFloat(document.getElementById('depositoMonto').value);
+    document.getElementById('depositoErr').textContent = '';
+    if (!monto || monto < 100) { document.getElementById('depositoErr').textContent = 'Mínimo RD$100'; return; }
+    const canal = document.getElementById('depositoCanal').value;
+    const desc = document.getElementById('depositoDesc').value.trim() || 'Depósito';
+    if (!APP.user?.id || !APP.user?.cuenta_id) {
+        toast('No tenés una cuenta activa', 'error');
+        return;
+    }
+    APP.processing = true; const btn = document.getElementById('btnDepositar'); btn.disabled = true;
+    showLoader('Acreditando depósito...');
+    apiCall('/deposito', 'POST', { cuenta_id: APP.user.cuenta_id, monto, descripcion: desc })
+        .then(data => {
+            hideLoader(); APP.processing = false; btn.disabled = false;
+            if (data.success) {
+                APP.user.balance = data.nuevo_saldo;
+                const ref = data.referencia;
+                const tx = { type: 'deposito', amount: monto, description: `${desc} (${canal})`, ref, date: new Date().toISOString() };
+                APP.transactions.unshift(tx);
+                STX(APP.user.email, APP.transactions);
+                if (APP.user.onboardingDone) APP.user.onboardingDone.deposito = true;
+                document.getElementById('modalDeposito').setAttribute('data-dirty', '0');
+                persistUser(); updateDashboard(); closeAllModals();
+                addNotif('Depósito recibido', `Se acreditaron ${fmt(monto)}.`, 'dashboard');
+                showVoucher('Depósito exitoso', ref, [['Tipo', 'Depósito'], ['Canal', canal], ['Monto', fmt(monto)], ['Cuenta', APP.user.accountNumber], ['Nuevo saldo', fmt(APP.user.balance)]]);
+                toast(`${fmt(monto)} acreditados`, 'success');
+            } else {
+                toast(data.mensaje || 'Error en el depósito', 'error');
+            }
+        })
+        .catch(() => {
+            hideLoader(); APP.processing = false; btn.disabled = false;
+            toast('Error de conexión', 'error');
+        });
+}
+
+// ═══════ RETIRO ═══════
+function processWithdraw() {
+    const monto = parseFloat(document.getElementById('withdrawAmount').value);
+    document.getElementById('withdrawAmountErr').textContent = '';
+    const ac = ACC[APP.user.accountType]; const used = getDailyUsed();
+    if (!monto || monto < 100) { document.getElementById('withdrawAmountErr').textContent = 'Mínimo RD$100'; return; }
+    if (used + monto > ac.limit) { document.getElementById('withdrawAmountErr').textContent = `Límite diario superado. Disponible: ${fmt(ac.limit - used)}`; return; }
+    if (monto > APP.user.balance) { document.getElementById('withdrawAmountErr').textContent = 'Saldo insuficiente'; return; }
+    const desc = document.getElementById('withdrawDesc').value.trim() || 'Retiro de efectivo';
+    const doIt = () => {
+        if (!rateOk() || APP.processing) return;
+        APP.processing = true; const btn = document.getElementById('btnRetirar'); btn.disabled = true;
+        showLoader('Procesando retiro...');
+        setTimeout(() => {
+            hideLoader(); APP.processing = false; btn.disabled = false;
+            APP.user.balance -= monto;
+            const ref = genRef(); persistTx({ ...newTx('retiro', monto, desc, null), ref });
+            document.getElementById('modalWithdraw').setAttribute('data-dirty', '0');
+            persistUser(); updateDashboard(); closeAllModals();
+            showVoucher('Retiro exitoso', ref, [['Descripción', desc], ['Monto', fmt(monto)], ['Cuenta', APP.user.accountNumber], ['Nuevo saldo', fmt(APP.user.balance)]]);
+            toast(`Retiro de ${fmt(monto)} procesado`, 'success');
+        }, 700);
+    };
+    if (monto > PIN_THR && APP.user.pin) requirePin('Confirmar retiro', `Retiro de ${fmt(monto)}`, doIt); else doIt();
+}
+
+// ═══════ VERIFICAR CUENTA (MODIFICADA PARA BUSCAR EN MYSQL) ═══════
+let _vt = null, _vtr = null;
+function debVerify() { clearTimeout(_vt); _vt = setTimeout(verifyAccount, 600); }
+function debVerifyRec() { clearTimeout(_vtr); _vtr = setTimeout(verifyAccountRec, 600); }
+
+function verifyAccount() {
+    const num = document.getElementById('transDestGL')?.value.trim();
+    const el = document.getElementById('transVerifyResult');
+    APP.verifiedDest = null;
+    if (!num || num.length < 6) { 
+        if (el) el.innerHTML = ''; 
+        return; 
+    }
+    if (num === APP.user?.accountNumber) { 
+        if (el) el.innerHTML = '<div class="acct-verify err"><i class="fas fa-times-circle"></i> No podés transferirte a vos mismo</div>'; 
+        return; 
+    }
+    
+    fetch(`${API_BASE}/verificar-cuenta`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ numero_cuenta: num })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            APP.verifiedDest = { nombre: data.nombre, apellido: data.apellido, accountNumber: num };
+            if (el) el.innerHTML = `<div class="acct-verify"><i class="fas fa-check-circle"></i> <strong>${data.nombre} ${data.apellido}</strong> — Verificado</div>`;
+        } else {
+            APP.verifiedDest = null;
+            if (el) el.innerHTML = `<div class="acct-verify err"><i class="fas fa-times-circle"></i> ${data.mensaje || 'Cuenta no encontrada'}</div>`;
+        }
+    })
+    .catch(() => {
+        APP.verifiedDest = null;
+        if (el) el.innerHTML = '<div class="acct-verify err"><i class="fas fa-times-circle"></i> Error de conexión</div>';
+    });
+}
+
+function verifyAccountRec() {
+    const num = document.getElementById('recurrDestino')?.value.trim();
+    const el = document.getElementById('recurrVerify');
+    APP.verifiedRec = null;
+    if (!num || num.length < 6) { 
+        if (el) el.innerHTML = ''; 
+        return; 
+    }
+    
+    fetch(`${API_BASE}/verificar-cuenta`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ numero_cuenta: num })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            APP.verifiedRec = { nombre: data.nombre, apellido: data.apellido, accountNumber: num };
+            if (el) el.innerHTML = `<div class="acct-verify"><i class="fas fa-check-circle"></i> <strong>${data.nombre} ${data.apellido}</strong></div>`;
+        } else {
+            APP.verifiedRec = null;
+            if (el) el.innerHTML = `<div class="acct-verify err"><i class="fas fa-times-circle"></i> ${data.mensaje || 'Cuenta no encontrada'}</div>`;
+        }
+    })
+    .catch(() => {
+        APP.verifiedRec = null;
+        if (el) el.innerHTML = '<div class="acct-verify err"><i class="fas fa-times-circle"></i> Error de conexión</div>';
+    });
+}
+
+// ═══════ TRANSFERENCIA ═══════
+function loadBeneficiarios() {
+    const sec = document.getElementById('benefSection'), list = document.getElementById('benefList');
+    if (!APP.beneficiarios.length) { sec.style.display = 'none'; return; }
+    sec.style.display = 'block';
+    list.innerHTML = APP.beneficiarios.map((b, i) => `
+    <div class="benef-item">
+      <div class="benef-avatar">${b.name.slice(0, 2).toUpperCase()}</div>
+      <div class="benef-info" onclick="useBenef('${b.account}','${b.name}','${b.banco || ''}');closeSidebar()"><div class="benef-name">${b.name}</div><div class="benef-account">${b.account}${b.banco ? ' · ' + b.banco : ''}</div></div>
+      <i class="fas fa-trash benef-delete" onclick="deleteBenef(${i})"></i>
+    </div>`).join('');
+}
+function useBenef(account, name, banco) {
+    if (banco) {
+        switchTransTab('ext', document.querySelector('#modalTransferencia .tab-btn:nth-child(2)'));
+        document.getElementById('transDestExt').value = account;
+        document.getElementById('transNombreExt').value = name;
+        if (banco) document.getElementById('transBanco').value = banco;
+    } else {
+        switchTransTab('gl', document.querySelector('#modalTransferencia .tab-btn:nth-child(1)'));
+        document.getElementById('transDestGL').value = account; verifyAccount();
+    }
+}
+function deleteBenef(i) { if (!confirm(`¿Eliminar beneficiario "${APP.beneficiarios[i].name}"?`)) return; APP.beneficiarios.splice(i, 1); SBF(APP.user.email, APP.beneficiarios); loadBeneficiarios(); toast('Beneficiario eliminado', 'info'); }
+
+function processTransferencia() {
+    const monto = parseFloat(document.getElementById('transMonto').value);
+    const concepto = document.getElementById('transConcepto').value.trim();
+    const ac = ACC[APP.user.accountType]; const used = getDailyUsed();
+    let ok = true;
+    document.querySelectorAll('#modalTransferencia .field-error').forEach(e => e.textContent = '');
+    if (!monto || monto < 100) { document.getElementById('transMontoErr').textContent = 'Mínimo RD$100'; ok = false; }
+    if (monto > 0 && used + monto > ac.limit) { document.getElementById('transMontoErr').textContent = `Límite diario superado. Disponible: ${fmt(ac.limit - used)}`; ok = false; }
+    if (!concepto) { document.getElementById('transConceptoErr').textContent = 'Concepto obligatorio'; ok = false; }
+    let destino = '', banco = '', nombreBenef = '', isExt = false;
+    if (APP.transTab === 'gl') {
+        destino = document.getElementById('transDestGL').value.trim(); banco = 'GustLoans';
+        if (!APP.verifiedDest) { document.getElementById('transDestGLErr').textContent = 'Verificá la cuenta destino'; ok = false; }
+        else nombreBenef = `${APP.verifiedDest.nombre} ${APP.verifiedDest.apellido}`;
+    } else {
+        banco = document.getElementById('transBanco').value;
+        destino = document.getElementById('transDestExt').value.trim();
+        nombreBenef = document.getElementById('transNombreExt').value.trim();
+        isExt = true;
+        if (!banco) { document.getElementById('transBancoErr').textContent = 'Seleccioná el banco'; ok = false; }
+        if (!destino) { document.getElementById('transDestExtErr').textContent = 'Número de cuenta requerido'; ok = false; }
+    }
+    const comision = isExt ? COM_EXT : 0; const total = monto + comision;
+    if (monto > 0 && total > APP.user.balance) { document.getElementById('transMontoErr').textContent = `Saldo insuficiente (total con comisión: ${fmt(total)})`; ok = false; }
+    if (!ok) return;
+    const doIt = () => {
+        if (!rateOk() || APP.processing) return;
+        APP.processing = true; const btn = document.getElementById('btnTransferir'); btn.disabled = true;
+        showLoader('Enviando transferencia...');
+        setTimeout(() => {
+            hideLoader(); APP.processing = false; btn.disabled = false;
+            APP.user.balance -= total;
+            const ref = genRef();
+            persistTx({ ...newTx('transferencia', monto, `Transferencia a ${nombreBenef || destino} · ${concepto}`, { banco, cuentaDestino: destino, concepto }), ref });
+            if (comision > 0) persistTx(newTx('comision', comision, `Comisión transferencia a ${banco}`, { banco }));
+            if (APP.transTab === 'gl' && APP.verifiedDest) {
+                const users = GU(); const dest = users[APP.verifiedDest.email];
+                if (dest) { dest.balance = (dest.balance || 0) + monto; users[dest.email] = dest; SU(users); }
+                const dtx = GTX(APP.verifiedDest.email);
+                dtx.unshift(newTx('deposito', monto, `Transferencia de ${APP.user.nombre} ${APP.user.apellido} · ${concepto}`, { banco: 'GustLoans', de: APP.user.accountNumber }));
+                STX(APP.verifiedDest.email, dtx);
+            }
+            if (document.getElementById('saveBenef').checked) {
+                const nuevo = { name: nombreBenef || destino, account: destino, banco: isExt ? banco : '' };
+                if (!APP.beneficiarios.find(b => b.account === destino)) { APP.beneficiarios.unshift(nuevo); SBF(APP.user.email, APP.beneficiarios); }
+            }
+            if (APP.user.onboardingDone) APP.user.onboardingDone.transferencia = true;
+            document.getElementById('modalTransferencia').setAttribute('data-dirty', '0');
+            persistUser(); updateDashboard(); closeAllModals();
+            addNotif('Transferencia enviada', `${fmt(monto)} enviados a ${destino}.`, 'historial');
+            const vRows = [['Banco', banco], ['Cuenta destino', destino], ['Beneficiario', nombreBenef || '—'], ['Concepto', concepto], ['Monto', fmt(monto)]];
+            if (comision > 0) vRows.push(['Comisión', fmt(comision)]);
+            vRows.push(['Total', fmt(total)], ['Nuevo saldo', fmt(APP.user.balance)]);
+            showVoucher('Transferencia exitosa', ref, vRows);
+            toast(`${fmt(monto)} enviados`, 'success');
+        }, 900);
+    };
+    if (monto > PIN_THR && APP.user.pin) requirePin('Confirmar transferencia', `${fmt(monto)} → ${nombreBenef || destino}`, doIt); else doIt();
+}
+
+// ═══════ RECURRENTES ═══════
+function crearRecurrente() {
+    const destino = document.getElementById('recurrDestino').value.trim();
+    const monto = parseFloat(document.getElementById('recurrMonto').value);
+    const dia = parseInt(document.getElementById('recurrDia').value);
+    const concepto = document.getElementById('recurrConcepto').value.trim();
+    let ok = true;
+    document.querySelectorAll('#modalRecurrente .field-error').forEach(e => e.textContent = '');
+    if (!APP.verifiedRec) { document.getElementById('recurrDestinoErr').textContent = 'Verificá la cuenta'; ok = false; }
+    if (!monto || monto < 100) { document.getElementById('recurrMontoErr').textContent = 'Mínimo RD$100'; ok = false; }
+    if (!dia || dia < 1 || dia > 28) { document.getElementById('recurrDiaErr').textContent = 'Día entre 1 y 28'; ok = false; }
+    if (!ok) return;
+    const rec = { id: Date.now(), destino, nombreDest: `${APP.verifiedRec.nombre} ${APP.verifiedRec.apellido}`, monto, dia, concepto: concepto || 'Transferencia programada', activa: true, createdAt: new Date().toISOString() };
+    APP.recurrentes.push(rec); SREC(APP.user.email, APP.recurrentes); closeAllModals(); updateDashboard(); toast('Transferencia programada', 'success');
+}
+function checkRecurrentes() {
+    if (!APP.user?.hasAccount || !APP.recurrentes.length) return;
+    const hoy = new Date().getDate();
+    APP.recurrentes.filter(r => r.activa && r.dia === hoy).forEach(r => {
+        const key = `gl5_rec_${r.id}_${new Date().toISOString().slice(0, 7)}`;
+        if (localStorage.getItem(key)) return;
+        const ac = ACC[APP.user.accountType];
+        if (r.monto > APP.user.balance || getDailyUsed() + r.monto > ac.limit) return;
+        APP.user.balance -= r.monto;
+        persistTx(newTx('transferencia', r.monto, `[Recurrente] ${r.nombreDest} · ${r.concepto}`, { banco: 'GustLoans', destino: r.destino }));
+        const users = GU(); const dest = Object.values(users).find(u => u.accountNumber === r.destino);
+        if (dest) { dest.balance = (dest.balance || 0) + r.monto; users[dest.email] = dest; SU(users); const dtx = GTX(dest.email); dtx.unshift(newTx('deposito', r.monto, `Recurrente de ${APP.user.nombre}`, null)); STX(dest.email, dtx); }
+        persistUser(); localStorage.setItem(key, '1');
+        addNotif('Recurrente ejecutada', `${fmt(r.monto)} enviados a ${r.nombreDest}`, 'historial');
+    });
+}
+
+// ═══════ PRÉSTAMOS ═══════
+function openLoanModal() { if (!APP.user?.hasAccount) { toast('Abrí una cuenta primero', 'warning'); return; } updateLoanSim(); openModal('loan'); }
+function updateLoanSim() {
+    const tipo = document.getElementById('loanTipo')?.value || 'personal';
+    const monto = parseFloat(document.getElementById('loanAmount')?.value) || 0;
+    const plazo = parseInt(document.getElementById('loanPlazo')?.value) || 12;
+    if (!APP.user?.accountType) return;
+    const tasa = getLoanRate(tipo);
+    document.getElementById('simTasa').textContent = `${tasa}% anual`;
+    if (monto > 0) {
+        const cuota = calcCuota(monto, plazo, tasa), total = cuota * plazo;
+        document.getElementById('simCuota').textContent = fmt(cuota);
+        document.getElementById('simTotal').textContent = fmt(total);
+        document.getElementById('simInteres').textContent = fmt(total - monto);
+        const cw = document.getElementById('loanCapWarn'), mw = document.getElementById('loanMaxWarn');
+        const actLoans = (APP.user.loans || []).filter(l => l.estado === 'activo');
+        const activeCuotas = actLoans.reduce((s, l) => s + l.cuota, 0);
+        const ing = APP.user.ingresos || 0;
+        if (ing > 0 && activeCuotas + cuota > ing * 0.5) { cw.style.display = 'flex'; document.getElementById('loanCapMsg').textContent = `La cuota total (${fmt(activeCuotas + cuota)}) supera el 50% de tus ingresos (${fmt(ing * 0.5)}).`; }
+        else cw.style.display = 'none';
+        if (actLoans.length >= 3) { mw.style.display = 'flex'; document.getElementById('loanMaxMsg').textContent = 'Máximo 3 préstamos activos. Cancelá uno antes de solicitar otro.'; }
+        else mw.style.display = 'none';
+    } else { ['simCuota', 'simTotal', 'simInteres'].forEach(id => document.getElementById(id).textContent = '—'); document.getElementById('loanCapWarn').style.display = 'none'; document.getElementById('loanMaxWarn').style.display = 'none'; }
+}
+function requestLoan() {
+    const tipo = document.getElementById('loanTipo').value;
+    const monto = parseFloat(document.getElementById('loanAmount').value);
+    const plazo = parseInt(document.getElementById('loanPlazo').value);
+    document.getElementById('loanAmountErr').textContent = '';
+    if (!monto || monto < LMIN[tipo]) { document.getElementById('loanAmountErr').textContent = `Mínimo: ${fmt(LMIN[tipo])}`; return; }
+    if (monto > LMAX[tipo]) { document.getElementById('loanAmountErr').textContent = `Máximo: ${fmt(LMAX[tipo])}`; return; }
+    if ((APP.user.loans || []).filter(l => l.estado === 'activo').length >= 3) { toast('Máximo 3 préstamos activos', 'error'); return; }
+    const tasa = getLoanRate(tipo), cuota = calcCuota(monto, plazo, tasa);
+    const purpose = document.getElementById('loanPurpose').value;
+    const ing = APP.user.ingresos || 0;
+    const activeCuotas = (APP.user.loans || []).filter(l => l.estado === 'activo').reduce((s, l) => s + l.cuota, 0);
+    if (ing > 0 && activeCuotas + cuota > ing * 0.6 && !confirm(`La cuota supera el 60% de tus ingresos. ¿Continuar?`)) return;
+    if (APP.processing) return; APP.processing = true;
+    showLoader('Evaluando solicitud...');
+    setTimeout(() => {
+        hideLoader(); APP.processing = false;
+        if (!APP.user.loans) APP.user.loans = [];
+        const loanId = 'L' + Date.now().toString(36).toUpperCase().slice(-5);
+        const loan = { id: loanId, tipo, monto, plazo, tasa, cuota, purpose, saldoRestante: monto, cuotasPagadas: 0, cuotasVencidas: 0, estado: 'activo', fechaSolicitud: new Date().toISOString(), cuotasDetalle: buildAmort(monto, plazo, tasa, cuota) };
+        APP.user.loans.push(loan);
+        if (APP.user.onboardingDone) APP.user.onboardingDone.prestamo = true;
+        const ref = genRef();
+        persistTx({ ...newTx('prestamo', monto, `Préstamo #${loanId} — ${tipo}`, { loanId, tipo, plazo, tasa }), ref });
+        persistUser(); updateDashboard(); closeAllModals(); renderLoansPage();
+        addNotif('Préstamo aprobado', `${fmt(monto)} acreditados. Cuota: ${fmt(cuota)}/mes.`, 'prestamos');
+        showVoucher('Préstamo aprobado', ref, [['ID', loanId], ['Tipo', tipo], ['Monto', fmt(monto)], ['Plazo', `${plazo} meses`], ['Tasa', `${tasa}%`], ['Cuota', fmt(cuota)], ['Total', fmt(cuota * plazo)], ['Propósito', purpose || '—']]);
+        toast(`Préstamo de ${fmt(monto)} aprobado`, 'success');
+    }, 1000);
+}
+function buildAmort(monto, plazo, tasa, cuota) {
+    const tm = (tasa / 12) / 100; let saldo = monto; const rows = []; const hoy = new Date();
+    for (let i = 1; i <= plazo; i++) {
+        const interes = saldo * tm, capital = cuota - interes; saldo -= capital;
+        const fecha = new Date(hoy); fecha.setMonth(fecha.getMonth() + i);
+        rows.push({ cuota: i, fecha: fecha.toISOString(), monto: cuota, capital: Math.max(0, capital), interes, saldoPost: Math.max(0, saldo), estado: i === 1 ? 'pendiente' : 'programado', pagado: false });
+    }
+    return rows;
+}
+function renderLoansPage() {
+    const el = document.getElementById('loansList'), nm = document.getElementById('noLoansMsg'); if (!el) return;
+    const activos = (APP.user?.loans || []).filter(l => l.estado !== 'cancelado');
+    nm.style.display = activos.length ? 'none' : 'block';
+    el.innerHTML = activos.map(loan => {
+        const pagadas = loan.cuotasPagadas || 0, prog = Math.round(pagadas / loan.plazo * 100);
+        const next = loan.cuotasDetalle?.find(c => !c.pagado);
+        const nextFecha = next ? fmtD(next.fecha) : '—';
+        const isOD = next && new Date(next.fecha) < new Date() && !next.pagado;
+        return `<div class="loan-card">
+      <div class="loan-card-header"><div class="loan-icon"><i class="fas fa-file-invoice"></i></div><div class="loan-info"><h4>Préstamo #${loan.id}</h4><p>${loan.tipo} · ${fmt(loan.monto)}</p></div></div>
+      <div class="loan-grid">
+        <div class="ldi"><div class="ldi-label">Cuota mensual</div><div class="ldi-val" style="color:var(--warning)">${fmt(loan.cuota)}</div></div>
+        <div class="ldi"><div class="ldi-label">Saldo restante</div><div class="ldi-val">${fmt(loan.saldoRestante)}</div></div>
+        <div class="ldi"><div class="ldi-label">Tasa fija</div><div class="ldi-val">${loan.tasa}%</div></div>
+        <div class="ldi"><div class="ldi-label">Próx. vencimiento</div><div class="ldi-val" style="color:${isOD ? 'var(--danger)' : 'inherit'}">${nextFecha}</div></div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${prog}%"></div></div>
+      <div class="prog-label"><span>${pagadas}/${loan.plazo} cuotas</span><span>${prog}%</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="showAmort('${loan.id}')"><i class="fas fa-table"></i> Amortización</button>
+        ${next && !next.pagado ? `<button class="btn btn-primary btn-sm" onclick="pagarCuota('${loan.id}')"><i class="fas fa-money-check-alt"></i> Pagar ${fmt(loan.cuota)}</button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="openCancelLoan('${loan.id}')" style="color:var(--danger)"><i class="fas fa-times-circle"></i> Cancelar</button>
+      </div>
+    </div>`;
+    }).join('');
+}
+function checkOverdueLoans() { (APP.user?.loans || []).forEach(l => { const v = l.cuotasDetalle?.find(c => !c.pagado && new Date(c.fecha) < new Date()); if (v && !l._notifVencida) { l._notifVencida = true; l.cuotasVencidas = (l.cuotasVencidas || 0) + 1; addNotif('⚠ Cuota vencida', `Préstamo #${l.id}: ${fmt(l.cuota)} vencida el ${fmtD(v.fecha)}.`, 'prestamos'); } }); }
+function showAmort(loanId) {
+    const loan = APP.user.loans.find(l => l.id === loanId); if (!loan) return;
+    document.getElementById('amortTitle').textContent = `Préstamo #${loan.id} — ${loan.tipo}`;
+    document.getElementById('amortSub').textContent = `${fmt(loan.monto)} · ${loan.plazo} meses · ${loan.tasa}% anual`;
+    document.getElementById('amortStats').innerHTML = `<div class="ldi"><div class="ldi-label">Cuota</div><div class="ldi-val" style="color:var(--warning)">${fmt(loan.cuota)}</div></div><div class="ldi"><div class="ldi-label">Saldo</div><div class="ldi-val">${fmt(loan.saldoRestante)}</div></div><div class="ldi"><div class="ldi-label">Pagadas</div><div class="ldi-val">${loan.cuotasPagadas}/${loan.plazo}</div></div>`;
+    document.getElementById('amortBtns').innerHTML = `<button class="btn btn-danger btn-sm" onclick="openCancelLoan('${loan.id}')"><i class="fas fa-times-circle"></i> Cancelar préstamo</button>`;
+    document.getElementById('amortTbody').innerHTML = loan.cuotasDetalle.map((c, i) => {
+        const isOD = !c.pagado && new Date(c.fecha) < new Date() && c.estado !== 'programado';
+        const badge = c.pagado ? `<span class="badge bg-pagado">Pagado</span>` : isOD ? `<span class="badge bg-vencido">Vencido</span>` : c.estado === 'pendiente' ? `<span class="badge bg-pendiente">Pendiente</span>` : `<span class="badge bg-programado">Programado</span>`;
+        const payBtn = !c.pagado && c.estado === 'pendiente' ? `<button class="btn btn-primary btn-sm" onclick="pagarCuota('${loan.id}',${i})"><i class="fas fa-check"></i></button>` : '';
+        return `鳩<td style="color:var(--gray3)">${c.cuota}/${loan.plazo}鳩<td style="color:var(--gray2)">${fmtD(c.fecha)}</td><td style="font-weight:600">${fmt(c.monto)}</td><td>${fmt(c.capital)}</td><td>${fmt(c.interes)}</td><td>${fmt(Math.max(0, c.saldoPost))}</td><td>${badge}</td><td>${payBtn}</td>`;
+    }).join('');
+    openModal('amort');
+}
+function pagarCuota(loanId, cuotaIdx) {
+    const loan = APP.user.loans.find(l => l.id === loanId); if (!loan) return;
+    const idx = cuotaIdx !== undefined ? cuotaIdx : loan.cuotasDetalle.findIndex(c => !c.pagado);
+    const cuota = loan.cuotasDetalle[idx];
+    if (!cuota || cuota.pagado) { toast('No hay cuota pendiente', 'warning'); return; }
+    if (loan.cuota > APP.user.balance) { toast(`Saldo insuficiente para ${fmt(loan.cuota)}`, 'error'); return; }
+    const doIt = () => {
+        if (APP.processing) return; APP.processing = true;
+        showLoader('Procesando pago...');
+        setTimeout(() => {
+            hideLoader(); APP.processing = false;
+            APP.user.balance -= loan.cuota;
+            loan.saldoRestante = Math.max(0, loan.saldoRestante - cuota.capital);
+            cuota.pagado = true; cuota.estado = 'pagado'; loan.cuotasPagadas++;
+            const next = loan.cuotasDetalle.find(c => !c.pagado);
+            if (next) next.estado = 'pendiente'; else loan.estado = 'cancelado';
+            const ref = genRef();
+            persistTx({ ...newTx('pago', loan.cuota, `Cuota ${cuota.cuota}/${loan.plazo} · #${loan.id}`, { loanId, cuota: cuota.cuota }), ref });
+            persistUser(); updateDashboard(); renderLoansPage();
+            if (document.getElementById('modalAmort').classList.contains('active')) showAmort(loanId); else closeAllModals();
+            addNotif('Cuota pagada', `Cuota ${cuota.cuota}/${loan.plazo} del préstamo #${loan.id}.`, 'prestamos');
+            showVoucher('Cuota pagada', ref, [['Préstamo', `#${loan.id}`], ['Cuota', `${cuota.cuota}/${loan.plazo}`], ['Monto', fmt(loan.cuota)], ['Capital', fmt(cuota.capital)], ['Interés', fmt(cuota.interes)], ['Saldo restante', fmt(loan.saldoRestante)]]);
+            toast(`Cuota pagada`, 'success');
+        }, 700);
+    };
+    if (loan.cuota > PIN_THR && APP.user.pin) requirePin('Confirmar pago', `Cuota ${cuota.cuota}/${loan.plazo} — ${fmt(loan.cuota)}`, doIt); else doIt();
+}
+function openCancelLoan(loanId) {
+    const loan = APP.user.loans.find(l => l.id === loanId); if (!loan || loan.estado === 'cancelado') return;
+    APP.loanForCancel = loanId;
+    const saldo = loan.saldoRestante;
+    document.getElementById('cancelLoanBody').innerHTML = `
+    <div class="warn-box"><i class="fas fa-exclamation-triangle"></i> Acción irreversible. Se debita el capital restante de tu cuenta.</div>
+    <div style="background:var(--bg3);border-radius:9px;padding:14px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px"><span style="color:var(--gray3)">Préstamo</span><span>#${loan.id}</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px"><span style="color:var(--gray3)">Capital restante</span><span style="font-weight:600;color:var(--danger)">${fmt(saldo)}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--gray3)">Tu saldo actual</span><span style="font-weight:600">${fmt(APP.user.balance)}</span></div>
+    </div>
+    ${saldo > APP.user.balance ? '<div class="warn-box"><i class="fas fa-ban"></i> Saldo insuficiente para cancelar este préstamo.</div>' : ''}
+  `;
+    document.getElementById('btnCancelLoan').disabled = saldo > APP.user.balance;
+    openModal('cancelLoan');
+}
+function confirmCancelLoan() {
+    const loan = APP.user.loans.find(l => l.id === APP.loanForCancel); if (!loan) return;
+    const saldo = loan.saldoRestante; if (saldo > APP.user.balance) { toast('Saldo insuficiente', 'error'); return; }
+    const doIt = () => {
+        if (APP.processing) return; APP.processing = true;
+        showLoader('Cancelando préstamo...');
+        setTimeout(() => {
+            hideLoader(); APP.processing = false;
+            APP.user.balance -= saldo; loan.estado = 'cancelado'; loan.saldoRestante = 0;
+            loan.cuotasDetalle.forEach(c => { if (!c.pagado) { c.pagado = true; c.estado = 'cancelado'; } });
+            const ref = genRef();
+            persistTx({ ...newTx('pago', saldo, `Cancelación anticipada #${loan.id}`, { loanId: loan.id }), ref });
+            persistUser(); updateDashboard(); renderLoansPage(); closeAllModals();
+            addNotif('Préstamo cancelado', `#${loan.id} liquidado con ${fmt(saldo)}.`, 'prestamos');
+            showVoucher('Préstamo cancelado', ref, [['Préstamo', `#${loan.id}`], ['Capital pagado', fmt(saldo)], ['Nuevo saldo', fmt(APP.user.balance)], ['Estado', 'Cancelado']]);
+            toast(`Préstamo #${loan.id} cancelado`, 'success');
+        }, 900);
+    };
+    if (saldo > PIN_THR && APP.user.pin) requirePin('Confirmar cancelación', `Pagar ${fmt(saldo)}`, doIt); else doIt();
+}
+
+// ═══════ INVERSIONES ═══════
+function updateInvSim() {
+    const plazo = parseInt(document.getElementById('invPlazo')?.value || 30);
+    const monto = parseFloat(document.getElementById('invMonto')?.value) || 0;
+    const tasa = INV_RATES[plazo];
+    document.getElementById('invSimTasa').textContent = `${tasa}% anual`;
+    if (monto > 0) {
+        const ganancia = Math.round(monto * (tasa / 100) * (plazo / 365));
+        const vence = new Date(); vence.setDate(vence.getDate() + plazo);
+        document.getElementById('invSimGanancia').textContent = fmt(ganancia);
+        document.getElementById('invSimVence').textContent = fmtD(vence.toISOString());
+        document.getElementById('invSimTotal').textContent = fmt(monto + ganancia);
+    } else ['invSimGanancia', 'invSimVence', 'invSimTotal'].forEach(id => document.getElementById(id).textContent = '—');
+}
+function crearInversion() {
+    const plazo = parseInt(document.getElementById('invPlazo').value);
+    const monto = parseFloat(document.getElementById('invMonto').value);
+    document.getElementById('invMontoErr').textContent = '';
+    if (!monto || monto < 1000) { document.getElementById('invMontoErr').textContent = 'Mínimo RD$1,000'; return; }
+    if (monto > APP.user.balance) { document.getElementById('invMontoErr').textContent = 'Saldo insuficiente'; return; }
+    const tasa = INV_RATES[plazo], ganancia = Math.round(monto * (tasa / 100) * (plazo / 365));
+    const vence = new Date(); vence.setDate(vence.getDate() + plazo);
+    if (APP.processing) return; APP.processing = true;
+    showLoader('Creando inversión...');
+    setTimeout(() => {
+        hideLoader(); APP.processing = false;
+        APP.user.balance -= monto;
+        const inv = { id: 'INV' + Date.now().toString(36).toUpperCase().slice(-5), monto, plazo, tasa, ganancia, vence: vence.toISOString(), createdAt: new Date().toISOString(), estado: 'activa' };
+        APP.inversiones.push(inv); SINV(APP.user.email, APP.inversiones);
+        const ref = genRef();
+        persistTx({ ...newTx('inversion', monto, `Inversión plazo fijo ${plazo} días #${inv.id}`, { invId: inv.id, plazo, tasa }), ref });
+        persistUser(); updateDashboard(); closeAllModals(); renderInversiones();
+        addNotif('Inversión creada', `${fmt(monto)} invertidos a ${tasa}% por ${plazo} días.`, 'inversiones');
+        showVoucher('Inversión creada', ref, [['ID', inv.id], ['Monto', fmt(monto)], ['Plazo', `${plazo} días`], ['Tasa', `${tasa}%`], ['Ganancia estimada', fmt(ganancia)], ['Vencimiento', fmtD(vence.toISOString())], ['Total al vencer', fmt(monto + ganancia)]]);
+        toast(`Inversión de ${fmt(monto)} creada`, 'success');
+    }, 900);
+}
+function renderInversiones() {
+    const list = document.getElementById('inversionesList'), nm = document.getElementById('noInvMsg'); if (!list) return;
+    if (!APP.inversiones.length) { nm.style.display = 'block'; list.innerHTML = ''; return; }
+    nm.style.display = 'none';
+    const hoy = new Date();
+    list.innerHTML = APP.inversiones.map(inv => {
+        const dias = Math.max(0, Math.min(inv.plazo, Math.round((Date.now() - new Date(inv.createdAt)) / (86400000))));
+        const prog = Math.round(dias / inv.plazo * 100); const esV = inv.estado === 'vencida';
+        return `<div class="inv-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div><strong style="font-size:14px">Inversión #${inv.id}</strong> <span style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(33,150,243,.12);color:var(--info)">Plazo ${inv.plazo} días · ${inv.tasa}%</span></div>
+        <strong style="color:var(--success)">${fmt(inv.monto)}</strong>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+        <div><div style="font-size:10px;color:var(--gray3)">Ganancia</div><div style="font-weight:600;font-size:13px;color:var(--success)">${fmt(inv.ganancia)}</div></div>
+        <div><div style="font-size:10px;color:var(--gray3)">Total al vencer</div><div style="font-weight:600;font-size:13px">${fmt(inv.monto + inv.ganancia)}</div></div>
+        <div><div style="font-size:10px;color:var(--gray3)">Vencimiento</div><div style="font-weight:600;font-size:13px">${fmtD(inv.vence)}</div></div>
+      </div>
+      <div class="inv-bar"><div class="inv-bar-fill" style="width:${prog}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--gray3)"><span>Día ${dias} de ${inv.plazo}</span><span>${esV ? '✓ Vencida y acreditada' : prog + '% completado'}</span></div>
+    </div>`;
+    }).join('');
+}
+
+// ═══════ COMPROBANTE ═══════
+let _lastRef = '';
+function showVoucher(title, ref, rows) {
+    _lastRef = ref;
+    document.getElementById('voucherTitle').textContent = title;
+    document.getElementById('voucherRef').textContent = '#' + ref;
+    document.getElementById('voucherBody').innerHTML = rows.map(([l, v]) => `<div class="voucher-row"><span>${l}</span><span>${v}</span></div>`).join('');
+    openModal('voucher');
+}
+function copyRef() { navigator.clipboard.writeText(_lastRef).then(() => toast('Referencia copiada', 'success')).catch(() => toast('Ref: ' + _lastRef, 'info')); }
+function shareWA() { const txt = `Comprobante GustLoans\nReferencia: ${_lastRef}\nFecha: ${fmtDT(new Date().toISOString())}`; window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`); }
+
+// ═══════ PIN ═══════
+function requirePin(title, sub, cb) {
+    if (!APP.user?.pin) { toast('Configurá un PIN en Mi Perfil', 'warning'); return; }
+    APP.pinBuffer = ''; APP.pinCallback = cb; APP.pinMode = 'verify';
+    document.getElementById('pinTitle').textContent = title;
+    document.getElementById('pinSub').textContent = sub || 'Ingresá tu PIN de 4 dígitos';
+    document.getElementById('pinErr').textContent = '';
+    updatePinDots(); openModal('pin');
+}
+function pinKey(d) {
+    if (APP.pinBuffer.length >= 4) return; APP.pinBuffer += d; updatePinDots();
+    if (APP.pinBuffer.length === 4) {
+        setTimeout(() => {
+            if (APP.pinMode === 'verify') {
+                if (hashPass(APP.pinBuffer) === APP.user.pin) { closeModal('pin'); APP.pinBuffer = ''; APP.pinCallback && APP.pinCallback(); }
+                else { document.getElementById('pinErr').textContent = 'PIN incorrecto'; APP.pinBuffer = ''; updatePinDots(); }
+            } else if (APP.pinMode === 'set') {
+                if (!APP._pinFirst) { APP._pinFirst = APP.pinBuffer; APP.pinBuffer = ''; document.getElementById('pinSub').textContent = 'Repetí el PIN para confirmar'; document.getElementById('pinErr').textContent = ''; updatePinDots(); }
+                else {
+                    if (APP._pinFirst === APP.pinBuffer) { APP.user.pin = hashPass(APP.pinBuffer); persistUser(); APP._pinFirst = null; APP.pinBuffer = ''; closeModal('pin'); renderPerfil(); toast('PIN configurado', 'success'); }
+                    else { document.getElementById('pinErr').textContent = 'Los PINs no coinciden'; APP._pinFirst = null; APP.pinBuffer = ''; updatePinDots(); }
+                }
+            }
+        }, 150);
+    }
+}
+function pinDel() { APP.pinBuffer = APP.pinBuffer.slice(0, -1); updatePinDots(); }
+function pinCancel() { APP.pinBuffer = ''; APP._pinFirst = null; closeModal('pin'); }
+function updatePinDots() { for (let i = 0; i < 4; i++) document.getElementById('pd' + i).classList.toggle('filled', i < APP.pinBuffer.length); }
+function setupPin() { APP.pinBuffer = ''; APP._pinFirst = null; APP.pinMode = 'set'; document.getElementById('pinTitle').textContent = 'Configurar PIN'; document.getElementById('pinSub').textContent = 'Ingresá un PIN de 4 dígitos'; document.getElementById('pinErr').textContent = ''; updatePinDots(); openModal('pin'); }
+function resetPin() { const pw = prompt('Ingresá tu contraseña para eliminar el PIN:'); if (!pw) return; if (hashPass(pw) !== APP.user.passHash) { toast('Contraseña incorrecta', 'error'); return; } APP.user.pin = null; persistUser(); renderPerfil(); toast('PIN eliminado', 'info'); }
+
+// ═══════ PERFIL ═══════
+let editingPerfil = false;
+function renderPerfil() {
+    if (!APP.user) return;
+    const u = APP.user;
+    const init = (u.nombre[0] + (u.apellido ? u.apellido[0] : '')).toUpperCase();
+    const bigAvatar = document.getElementById('profileAvatarBig');
+    if (u.avatarB64) { bigAvatar.innerHTML = `<img src="${u.avatarB64}" alt="${init}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><div class="avatar-overlay"><i class="fas fa-camera"></i></div>`; }
+    else { bigAvatar.innerHTML = `<span id="profileAvatarInit">${init}</span><div class="avatar-overlay"><i class="fas fa-camera"></i></div>`; }
+    document.getElementById('profileName').textContent = `${u.nombre} ${u.apellido || ''}`;
+    document.getElementById('profileEmail').textContent = u.email;
+    const ac = u.hasAccount ? ACC[u.accountType] : null;
+    document.getElementById('profileAccountType').innerHTML = ac ? `<span class="plan-badge ${ac.color}">${ac.name.toUpperCase()}</span> · ${u.accountNumber}${u.rnc ? ' · RNC: ' + u.rnc : ''}` :
+        '<span style="color:var(--gray3);font-size:12px">Sin cuenta activa</span>';
+    _renderKycPerfil();
+    const fields = [['Nombre', 'pfNombre', u.nombre, true], ['Apellido', 'pfApellido', u.apellido || '', true], ['Cédula', 'pfCedula', u.cedula, false], ['Email', 'pfEmail', u.email, false], ['Teléfono', 'pfTel', u.telefono || '', true], ['Tel. emergencia', 'pfTelEmerg', u.telefonoEmergencia || '', true], ['Dirección', 'pfDir', u.direccion || '', true], ['Ciudad', 'pfCiudad', u.ciudad || '', true], ['Ocupación', 'pfOcupacion', u.ocupacion || '', true], ['Empresa', 'pfEmpresa', u.empresa || '', true], ['Ingresos', 'pfIngresos', u.ingresos ? fmt(u.ingresos) : '', false], ['Fecha nac.', 'pfFecha', u.fechaNacimiento ? fmtD(u.fechaNacimiento) : '', false]];
+    document.getElementById('profileGrid').innerHTML = fields.map(([label, id, val, editable]) => `
+    <div class="pf ${editingPerfil && editable ? 'editable' : ''}">
+      <label>${label}</label>
+      ${editingPerfil && editable ? `<input id="${id}" value="${val}">` : `<span>${val || '—'}</span>`}
+    </div>`).join('');
+    if (u.hasAccount) {
+        const sc = calcScore(), sl = scoreLabel(sc);
+        document.getElementById('scoreSection').style.display = 'block';
+        document.getElementById('scoreContent').innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <div style="text-align:center"><div style="font-size:28px;font-weight:700;color:${sl.color}">${sc}</div><div style="font-size:10px;color:var(--gray3)">de 100</div></div>
+        <div style="flex:1"><div class="score-bar-track"><div class="score-bar-fill" style="width:${sc}%;background:${sl.color}"></div></div><p style="font-size:12px;margin-top:4px"><strong>${sl.l}</strong></p></div>
+      </div>
+      ${sc >= 60 && u.accountType === 'basica' ? `<button class="btn btn-warning btn-sm" onclick="doUpgrade()"><i class="fas fa-arrow-up"></i> Upgrade a Premium</button>` : ''}
+    `;
+    }
+    const rfEl = document.getElementById('referidosSec'), rc = document.getElementById('referidosContent');
+    rfEl.style.display = 'block';
+    rc.innerHTML = `<div style="display:flex;align-items:center;gap:14px"><div><div style="font-size:11px;color:var(--gray3);margin-bottom:3px">Tu código</div><div style="font-size:18px;font-weight:700;letter-spacing:2px;color:var(--info)">${u.refCode || '—'}</div></div><button class="btn btn-ghost btn-sm" onclick="copyRefCode()"><i class="fas fa-copy"></i> Copiar</button></div><p style="font-size:12px;color:var(--gray3);margin-top:8px">Referidos: <strong style="color:var(--success)">${u.referidosCount || 0}</strong> · Ganaste: <strong style="color:var(--success)">${fmt((u.referidosCount || 0) * REFERRAL_BON)}</strong></p>`;
+    const ac2 = GAC(u.email);
+    document.getElementById('accessList').innerHTML = !ac2.length ? '<div style="padding:16px;text-align:center;color:var(--gray3)">Sin accesos registrados</div>' :
+        ac2.map(a => `<div class="tx-item"><div class="tx-icon ti-apertura"><i class="fas fa-mobile-alt" style="font-size:12px"></i></div><div class="tx-info"><h4>Acceso</h4><p>${fmtDT(a.ts)}</p></div></div>`).join('');
+    document.getElementById('pinConfigArea').innerHTML = u.pin
+        ? `<div class="success-box"><i class="fas fa-check-circle"></i> PIN configurado.</div><div style="display:flex;gap:7px"><button class="btn btn-ghost btn-sm" onclick="setupPin()">Cambiar</button><button class="btn btn-ghost btn-sm" onclick="resetPin()" style="color:var(--danger)">Eliminar</button></div>`
+        : `<div class="warn-box"><i class="fas fa-exclamation-triangle"></i> Sin PIN. Las operaciones grandes no tendrán confirmación.</div><button class="btn btn-primary btn-sm" onclick="setupPin()"><i class="fas fa-shield-alt"></i> Configurar PIN</button>`;
+}
+function _renderKycPerfil() {
+    const el = document.getElementById('kycStatusBanner'), ks = document.getElementById('kycSteps');
+    if (!el || !ks) return;
+    const kyc = APP.user.kyc || {};
+    if (kyc.estado === 'aprobado') {
+        el.innerHTML = '<div class="kyc-status-banner kyc-aprobado"><i class="fas fa-check-circle"></i> <strong>Identidad verificada</strong></div>';
+        ks.innerHTML = ''; return;
+    }
+    if (kyc.estado === 'en_revision') { el.innerHTML = '<div class="kyc-status-banner kyc-pendiente"><i class="fas fa-clock"></i> Verificación en revisión.</div>'; ks.innerHTML = ''; return; }
+    el.innerHTML = '<div class="kyc-status-banner kyc-pendiente"><i class="fas fa-exclamation-triangle"></i> Verificación de identidad pendiente. <button class="btn btn-warning btn-sm" style="margin-left:auto" onclick="openModal(\'kyc\')">Completar ahora</button></div>';
+    ks.innerHTML = `
+    <div class="kyc-step ${kyc.frente ? 'done' : ''}"><div class="kyc-num">${kyc.frente ? '✓' : '1'}</div><div class="kyc-info"><h4>Cédula — frente</h4><p>${kyc.frente ? 'Foto subida correctamente' : 'Pendiente'}</p></div></div>
+    <div class="kyc-step ${kyc.reverso ? 'done' : ''}"><div class="kyc-num">${kyc.reverso ? '✓' : '2'}</div><div class="kyc-info"><h4>Cédula — reverso</h4><p>${kyc.reverso ? 'Foto subida correctamente' : 'Pendiente'}</p></div></div>
+    <div class="kyc-step ${kyc.selfie ? 'done' : ''}"><div class="kyc-num">${kyc.selfie ? '✓' : '3'}</div><div class="kyc-info"><h4>Selfie</h4><p>${kyc.selfie ? 'Foto subida correctamente' : 'Pendiente'}</p></div></div>
+  `;
+}
+function toggleEditPerfil() { editingPerfil = !editingPerfil; document.getElementById('btnEditPerfil').style.display = editingPerfil ? 'none' : 'inline-flex'; document.getElementById('btnSavePerfil').style.display = editingPerfil ? 'inline-flex' : 'none'; renderPerfil(); }
+function savePerfil() {
+    const g = id => document.getElementById(id)?.value.trim(); const u = APP.user;
+    u.nombre = g('pfNombre') || u.nombre; u.apellido = g('pfApellido') || u.apellido;
+    u.telefono = g('pfTel') || u.telefono; u.telefonoEmergencia = g('pfTelEmerg') || u.telefonoEmergencia;
+    u.direccion = g('pfDir') || u.direccion; u.ciudad = g('pfCiudad') || u.ciudad;
+    u.ocupacion = g('pfOcupacion') || u.ocupacion; u.empresa = g('pfEmpresa') || u.empresa;
+    persistUser(); editingPerfil = false; renderPerfil();
+    document.getElementById('btnEditPerfil').style.display = 'inline-flex';
+    document.getElementById('btnSavePerfil').style.display = 'none';
+    refreshHeader(); toast('Datos guardados', 'success');
+}
+function cambiarPassword() {
+    const act = document.getElementById('passActual').value;
+    const nuev = document.getElementById('passNueva').value;
+    const conf = document.getElementById('passConfirm').value;
+    ['passActualErr', 'passNuevaErr', 'passConfirmErr'].forEach(id => document.getElementById(id).textContent = '');
+    let ok = true;
+    if (!act) { document.getElementById('passActualErr').textContent = 'Requerida'; ok = false; }
+    else if (hashPass(act) !== APP.user.passHash) { document.getElementById('passActualErr').textContent = 'Contraseña incorrecta'; ok = false; }
+    if (!nuev || nuev.length < 6) { document.getElementById('passNuevaErr').textContent = 'Mínimo 6 caracteres'; ok = false; }
+    if (nuev !== conf) { document.getElementById('passConfirmErr').textContent = 'No coinciden'; ok = false; }
+    if (!ok) return;
+    APP.user.passHash = hashPass(nuev); persistUser();
+    document.getElementById('passActual').value = ''; document.getElementById('passNueva').value = ''; document.getElementById('passConfirm').value = '';
+    toast('Contraseña cambiada', 'success');
+}
+function copyRefCode() { navigator.clipboard.writeText(APP.user?.refCode || '').then(() => toast('Código copiado', 'success')).catch(() => toast('Código: ' + (APP.user?.refCode || ''), 'info')); }
+
+// ═══════ INIT ═══════
+window.onload = function () {
+    if (localStorage.getItem('gl5_theme') === 'light') { document.body.classList.add('light'); document.querySelector('#themeBtn i').className = 'fas fa-sun'; }
+    document.getElementById('tabExt').style.display = 'none';
+    const sess = GS();
+    if (sess) {
+        APP.user = sess;
+        apiCall(`/cuenta?usuario_id=${sess.id}`, 'GET')
+            .then(cuentaData => {
+                if (cuentaData && cuentaData.id) {
+                    APP.user.cuenta_id = cuentaData.id;
+                    APP.user.accountNumber = cuentaData.numero_cuenta;
+                    APP.user.accountType = cuentaData.tipo_cuenta;
+                    APP.user.balance = cuentaData.saldo;
+                    APP.user.hasAccount = true;
+                }
+                refreshHeader();
+                goTo('dashboard');
+            })
+            .catch(() => {
+                refreshHeader();
+                goTo('dashboard');
+            });
+    } else {
+        refreshHeader();
+    }
+};
+</script>
+
+<!-- ============================================ -->
+<!-- ADAPTACIÓN PARA MYSQL - AGREGADA SIN MODIFICAR NADA EXISTENTE -->
+<!-- ============================================ -->
+<script>
+// Esperar a que la página cargue completamente
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('✅ Adaptación para MySQL cargada - las transferencias ahora buscan en la base de datos');
+});
+</script>
+<!-- ============================================ -->
+</body>
+</html>
